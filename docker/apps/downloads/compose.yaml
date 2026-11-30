@@ -196,6 +196,41 @@ services:
     networks:
       - proxy
 
+  # Finds the torrents qbittorrent already has on other trackers and adds them
+  # as hardlinks to the same data. No web UI in v6; config is cross-seed.js.
+  cross-seed:
+    image: ghcr.io/cross-seed/cross-seed:6.13.9
+    restart: unless-stopped
+    # qbittorrent's uid, so the link directories it creates on the media share
+    # are writable by qbittorrent.
+    user: "1000:1000"
+    command: daemon
+    environment:
+      TZ: America/Chicago
+      # The image's /config is root-owned, so a volume there is not writable
+      # as uid 1000; node's home is.
+      CONFIG_DIR: /home/node
+      PROWLARR_API_KEY: ${PROWLARR_API_KEY:?resolved by doco-cd from external_secrets}
+      SONARR_API_KEY: ${SONARR_API_KEY:?resolved by doco-cd from external_secrets}
+      RADARR_API_KEY: ${RADARR_API_KEY:?resolved by doco-cd from external_secrets}
+    volumes:
+      - cross-seed-data:/home/node
+      - ./cross-seed.js:/home/node/config.js:ro
+      # At the path qbittorrent reports: cross-seed has no path mapping.
+      - type: volume
+        source: media
+        target: /media
+        volume:
+          nocopy: true
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:2468/api/ping"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - proxy
+
   unpackerr:
     image: ghcr.io/unpackerr/unpackerr:v0.16.1
     restart: unless-stopped
@@ -302,6 +337,8 @@ volumes:
   prowlarr-config:
   sonarr-config:
   radarr-config:
+  # Its database, torrent cache and logs.
+  cross-seed-data:
   unpackerr-config:
   recyclarr-config:
   listenarr-config:

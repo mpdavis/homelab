@@ -11,7 +11,7 @@ Service health is public at [status.mpdavis.com](https://status.mpdavis.com).
 | Area | Services |
 | --- | --- |
 | Media | Emby (GPU transcoding), Audiobookshelf |
-| Downloads | Sonarr, Radarr, Prowlarr, qBittorrent behind Gluetun, Seerr, Recyclarr, Unpackerr, Listenarr, PodFetch |
+| Downloads | Sonarr, Radarr, Prowlarr, qBittorrent behind Gluetun, cross-seed, Seerr, Recyclarr, Unpackerr, Listenarr, PodFetch |
 | Live TV | Dispatcharr, Teamarr, ECM |
 | AI | Ollama (GPU) with Open WebUI |
 | Documents | Paperless-ngx |
