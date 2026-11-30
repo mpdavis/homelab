@@ -1,2 +1,10 @@
 ---
 pve_debian_suite: trixie
+
+# How long the host can go without systemd pinging the hardware watchdog
+# before the watchdog resets it.
+pve_watchdog_seconds: 60
+
+# The BIOS "After Power Loss" setting on Lenovo ThinkCentres: "Power On",
+# "Power Off" or "Last State".
+pve_after_power_loss: Power On

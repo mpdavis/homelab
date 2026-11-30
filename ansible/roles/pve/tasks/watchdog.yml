@@ -1,0 +1,33 @@
+---
+# Resets a host that has frozen too hard to panic (pve2, 2026-11-27: no log
+# line, no panic, down until someone pressed the button). Proxmox blacklists
+# every watchdog module so that watchdog-mux can choose one for HA fencing. HA is
+# off here (disable-ha.yml), so systemd drives the chipset's TCO timer instead.
+# modules-load.d honours the blacklist, so a unit loads the module by name.
+- name: Install the TCO watchdog loader
+  ansible.builtin.template:
+    src: itco-watchdog.service.j2
+    dest: /etc/systemd/system/itco-watchdog.service
+    mode: "0644"
+
+- name: Load the TCO watchdog now and at boot
+  ansible.builtin.systemd:
+    name: itco-watchdog.service
+    enabled: true
+    state: started
+    daemon_reload: true
+  # A check run never writes the unit above, so there is nothing to enable yet.
+  ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Create the systemd manager drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Have systemd ping the hardware watchdog
+  ansible.builtin.template:
+    src: watchdog.conf.j2
+    dest: /etc/systemd/system.conf.d/watchdog.conf
+    mode: "0644"
+  notify: Reexecute systemd

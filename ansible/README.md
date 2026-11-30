@@ -37,7 +37,7 @@ Run from `ansible/`: `ansible-playbook playbooks/<playbook>.yml`.
 
 | Playbook | Target | What it does |
 | --- | --- | --- |
-| `setup-pve.yml` | `pve` | Post-install config: no-subscription repos, nag removal, NIC offload fix, sysctls, dist-upgrade |
+| `setup-pve.yml` | `pve` | Post-install config: no-subscription repos, nag removal, NIC offload fix, sysctls, watchdog, BIOS power-loss setting, dist-upgrade (`--skip-tags upgrade` leaves packages alone) |
 | `setup-pve-cluster.yml` | `pve` | Creates the Proxmox cluster on the first node and joins the rest; safe to re-run |
 | `docker-host.yml` | `docker` | Docker, service IPs, and the doco-cd instance; see `docs/compose.md` |
 | `tailscale-router.yml` | `tailscale_router` | The subnet router (prompts for an auth key) |
@@ -78,7 +78,7 @@ Every guest play starts with `common`; the rest are applied by group.
 
 | Role | Applied to | Purpose |
 | --- | --- | --- |
-| `pve` | Proxmox hosts | Repos, subscription nag, HA off, NIC offloading, panic/overcommit sysctls, update |
+| `pve` | Proxmox hosts | Repos, subscription nag, HA off, NIC offloading, panic/overcommit sysctls, hardware watchdog, BIOS power-on after power loss, update |
 | `common` | every guest | Cloud-init wait, `resolv.conf`, apt cache, base packages |
 | `lxc` | LXC guests | AppArmor removal, `/dev/kmsg` symlink, shared mount for Docker |
 | `vm` | VM guests | qemu-guest-agent, panic/overcommit sysctls |
