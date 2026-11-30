@@ -1,0 +1,3 @@
+{% for ssd in pve_nvme_no_l1_2 %}
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="{{ ssd.vendor }}", ATTR{device}=="{{ ssd.device }}", ATTR{link/l1_2_aspm}="0", ATTR{link/l1_2_pcipm}="0"
+{% endfor %}

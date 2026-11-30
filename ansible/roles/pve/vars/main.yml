@@ -1,2 +1,8 @@
 ---
 pve_power_loss_attribute: /sys/class/firmware-attributes/thinklmi/attributes/After Power Loss
+
+# PCI IDs of SSDs to keep out of ASPM L1.2. pve1's WD PC SN730 logged ~3,000
+# correctable PCIe receiver errors a day leaving L1.2, and none in an A/B
+# test with L1.2 off (2026-11-30); plain L1 stays on.
+pve_nvme_no_l1_2:
+  - { vendor: "0x15b7", device: "0x5006" }

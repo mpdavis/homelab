@@ -20,6 +20,9 @@
 - name: Power on after a power cut
   ansible.builtin.import_tasks: power-loss.yml
 
+- name: Keep listed SSDs out of ASPM L1.2
+  ansible.builtin.import_tasks: nvme-aspm.yml
+
 # Skippable (--skip-tags upgrade) to change config without patching; the
 # patching itself belongs to maintain-pve.yml.
 - name: Update system

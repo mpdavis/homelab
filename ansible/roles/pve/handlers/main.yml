@@ -10,3 +10,16 @@
 - name: Reexecute systemd
   ansible.builtin.systemd:
     daemon_reexec: true
+
+- name: Reload udev rules
+  ansible.builtin.command: udevadm control --reload
+  changed_when: true
+  listen: Apply NVMe udev rules
+
+- name: Replay add events for the listed SSDs
+  ansible.builtin.command: >-
+    udevadm trigger --action=add --subsystem-match=pci
+    --attr-match=vendor={{ item.vendor }} --attr-match=device={{ item.device }}
+  loop: "{{ pve_nvme_no_l1_2 }}"
+  changed_when: true
+  listen: Apply NVMe udev rules
