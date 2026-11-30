@@ -1,0 +1,13 @@
+[Unit]
+Description=Load the Intel TCO hardware watchdog
+DefaultDependencies=no
+After=systemd-modules-load.service
+Before=sysinit.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/modprobe iTCO_wdt
+RemainAfterExit=true
+
+[Install]
+WantedBy=sysinit.target

@@ -14,5 +14,14 @@
 - name: Set panic and overcommit sysctls
   ansible.builtin.import_tasks: sysctls.yml
 
+- name: Reset the host from the hardware watchdog
+  ansible.builtin.import_tasks: watchdog.yml
+
+- name: Power on after a power cut
+  ansible.builtin.import_tasks: power-loss.yml
+
+# Skippable (--skip-tags upgrade) to change config without patching; the
+# patching itself belongs to maintain-pve.yml.
 - name: Update system
   ansible.builtin.import_tasks: update.yml
+  tags: [upgrade]

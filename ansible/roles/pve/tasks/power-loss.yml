@@ -1,0 +1,25 @@
+---
+# Lenovo's BIOS settings, as exposed by the thinklmi driver. pve2 shipped set to
+# "Power Off", so it stays off after a power cut. Neither node has a BIOS admin
+# password, which writing through thinklmi would need. The BIOS applies the
+# change at the next boot.
+- name: Find the BIOS power-loss setting
+  ansible.builtin.stat:
+    path: "{{ pve_power_loss_attribute }}"
+  register: pve_power_loss_stat
+
+- name: Read the BIOS power-loss setting
+  ansible.builtin.slurp:
+    src: "{{ pve_power_loss_attribute }}/current_value"
+  register: pve_power_loss_current
+  when: pve_power_loss_stat.stat.exists
+
+# sysfs takes no temp-file-and-rename, so neither copy nor template can write it.
+- name: Set the BIOS power-loss setting
+  ansible.builtin.shell: >-
+    printf '%s' {{ pve_after_power_loss | quote }}
+    > {{ (pve_power_loss_attribute ~ '/current_value') | quote }}
+  changed_when: true
+  when:
+    - pve_power_loss_stat.stat.exists
+    - pve_power_loss_current.content | b64decode | trim != pve_after_power_loss

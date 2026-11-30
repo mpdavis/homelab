@@ -6,3 +6,7 @@
 - name: Reload systemd
   ansible.builtin.systemd:
     daemon_reload: true
+
+- name: Reexecute systemd
+  ansible.builtin.systemd:
+    daemon_reexec: true
