@@ -1,3 +1,11 @@
 # Outlasts ecm's 15m healthcheck start_period; at the 180s default doco-cd
 # fails the deploy and restarts ecm before it finishes starting.
 timeout: 1200
+# ecm runs its nightly jobs on its event loop and stops answering health
+# checks while they run. After a reboot or an outage they run overdue on a cold
+# 10G journal.db and take ~8 min (2026-11-30). The default limit (5 restarts
+# in 5m) never tripped on a restart every 5 min, so doco-cd killed every run
+# mid-job, forever. Two restarts an hour still rescue a hung container.
+reconciliation:
+  restart_limit: 2
+  restart_window: 1h
