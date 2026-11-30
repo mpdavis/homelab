@@ -78,7 +78,7 @@ Every guest play starts with `common`; the rest are applied by group.
 
 | Role | Applied to | Purpose |
 | --- | --- | --- |
-| `pve` | Proxmox hosts | Repos, subscription nag, HA off, NIC offloading, panic/overcommit sysctls, hardware watchdog, BIOS power-on after power loss, update |
+| `pve` | Proxmox hosts | Repos, subscription nag, HA off, NIC offloading, panic/overcommit sysctls, hardware watchdog, BIOS power-on after power loss, ASPM L1.2 off for listed SSDs, update |
 | `common` | every guest | Cloud-init wait, `resolv.conf`, apt cache, base packages |
 | `lxc` | LXC guests | AppArmor removal, `/dev/kmsg` symlink, shared mount for Docker |
 | `vm` | VM guests | qemu-guest-agent, panic/overcommit sysctls |

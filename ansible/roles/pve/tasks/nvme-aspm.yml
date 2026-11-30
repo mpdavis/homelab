@@ -1,0 +1,7 @@
+---
+- name: Keep listed SSDs out of ASPM L1.2
+  ansible.builtin.template:
+    src: nvme-aspm.rules.j2
+    dest: /etc/udev/rules.d/80-nvme-aspm.rules
+    mode: "0644"
+  notify: Apply NVMe udev rules
