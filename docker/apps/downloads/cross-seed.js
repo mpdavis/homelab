@@ -2,9 +2,9 @@
 // The docs warn against dropping options, so every one is listed.
 const { PROWLARR_API_KEY, SONARR_API_KEY, RADARR_API_KEY } = process.env;
 
-// Prowlarr indexer IDs (1 TorrentLeech, 2 MyAnonamouse). A tracker added to
-// Prowlarr is only searched once its ID is listed here.
-const indexers = [1, 2];
+// Prowlarr indexer IDs (1 TorrentLeech, 2 MyAnonamouse, 3 DigitalCore). A
+// tracker added to Prowlarr is only searched once its ID is listed here.
+const indexers = [1, 2, 3];
 
 module.exports = {
 	// Generated on first start and kept in the database; `docker compose exec
