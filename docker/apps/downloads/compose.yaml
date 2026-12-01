@@ -82,7 +82,7 @@ services:
   # Reports and updates the ProtonVPN exit IP for the tracker session — the
   # same IP torrent traffic leaves from.
   mousehole:
-    image: tmmrtn/mousehole:0.5.0
+    image: tmmrtn/mousehole:0.6.0
     restart: unless-stopped
     network_mode: service:gluetun
     user: "1000:1000"
