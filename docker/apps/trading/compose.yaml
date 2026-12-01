@@ -119,9 +119,9 @@ services:
       retries: 3
       start_period: 5m
 
-  # REAL ORDERS. Quotes the top 50 LIP programs, bidding at the reference price
+  # REAL ORDERS. Quotes the top 100 LIP programs, bidding at the reference price
   # behind the existing queue (no volume cap: the queue ahead absorbs sells), with
-  # resting bids capped at half the cash balance read at startup, less fills since.
+  # resting bids capped at 80% of the cash balance read at startup, less fills since.
   # Each side quotes whichever of --sizes fits the per-market and per-event caps
   # with the best edge, so 1000 contracts only fit at 1.5c or less.
   # On a kill-switch trip it cancels everything, writes /data/live.sqlite.halted
@@ -137,7 +137,7 @@ services:
     command:
       - run
       - --live
-      - --top=50
+      - --top=100
       # The 4000 richest eligible books (of ~7800 on 2026-11-21): the 1500 cut fell at a
       # $14-26/day pool and hid the quiet monthly alt-data and long-dated programs.
       - --max-books=4000
