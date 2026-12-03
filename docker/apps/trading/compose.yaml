@@ -22,6 +22,20 @@ x-kalshi: &kalshi
   KALSHI_ENV: prod
   KALSHI_API_KEY_ID: ${KALSHI_API_KEY_ID:?resolved by doco-cd from external_secrets}
   KALSHI_PRIVATE_KEY: ${KALSHI_PRIVATE_KEY:?resolved by doco-cd from external_secrets}
+  # What the kalshi services trade and record with (prices, sizes, caps, exclusions,
+  # cooldowns, scan widths) is kalshi-settings.json, not the commands below: the control
+  # plane's settings database holds every value, and this file is its export, committed here
+  # after every change (kalshi-trader docs/settings, "Settings mode"). kalshi-ui seeds an empty
+  # database from it, so a fresh volume trades exactly as before. Only kalshi-ui mounts it
+  # (doco-cd recreates whatever mounts a changed file); for the others this says the settings
+  # are required: they wait, with no orders, rather than fall back to the code defaults.
+  KALSHI_SETTINGS_FILE: /config/kalshi-settings.json
+  # Hard bounds the settings can't pass (kalshi-trader docs/settings, "Guards"): resting bids
+  # at most 80% of cash, one fill (the per-market cap) at most $15, and the daily fill cap at
+  # most 40% of equity at each plan start. Read from here only, never from the settings.
+  KALSHI_GUARD_MAX_CASH_FRACTION: "0.8"
+  KALSHI_GUARD_MAX_FILL: "15"
+  KALSHI_GUARD_DAILY_FILL_EQUITY_FRACTION: "0.4"
 
 x-hardening: &hardening
   read_only: true
@@ -96,11 +110,9 @@ services:
     image: ghcr.io/mpdavis/kalshi-trader:1.0.172
     restart: unless-stopped
     init: true
+    # What it scans and records: kalshi-settings.json (x-kalshi above).
     command:
       - record
-      - --top=300
-      - --max-volume=100
-      - --max-books=1500
       - --db=/data/lip.sqlite
     environment:
       <<: *kalshi
@@ -119,11 +131,11 @@ services:
       retries: 3
       start_period: 5m
 
-  # REAL ORDERS. Quotes the top 100 LIP programs, bidding at the reference price
-  # behind the existing queue (no volume cap: the queue ahead absorbs sells), with
-  # resting bids capped at 80% of the cash balance read at startup, less fills since.
-  # Each side quotes whichever of --sizes fits the per-market and per-event caps
-  # with the best edge, so 1000 contracts only fit at 1.5c or less.
+  # REAL ORDERS. Quotes the top LIP programs, bidding at the reference price behind the
+  # existing queue, inside the caps and guards. What it quotes, at what price and size, and
+  # when it pulls or cools off are in kalshi-settings.json (x-kalshi above), edited from
+  # kalshi-ui's Config page; why each value is what it is: the file's reasons, this file's
+  # git history before 2026-12, and kalshi-trader's JOURNAL.md.
   # On a kill-switch trip it cancels everything, writes /data/live.sqlite.halted
   # and idles with no orders (still heartbeating, shown as "halted" in the UI).
   # Review, then press Resume trading in kalshi-ui: it deletes the halt file and
@@ -137,56 +149,6 @@ services:
     command:
       - run
       - --live
-      - --top=100
-      # The 4000 richest eligible books (of ~7800 on 2026-11-21): the 1500 cut fell at a
-      # $14-26/day pool and hid the quiet monthly alt-data and long-dated programs.
-      - --max-books=4000
-      # Series whose previous weeks were swept at 1-3c far more often than their reward
-      # pays for (sibling-event study 2026-11-21: ACTBLUETOP, AI-share, LLM1, TRUMPPHOTO,
-      # TRUTHSOCIAL, TOKENUSE, HORMUZWEEKLY, TRUMPNUMSTATES, APRPOTUS, KEVCOUNT), NVDACEO
-      # (heavily traded), and AAA gas (mid-day price release).
-      - --exclude-prefixes=KXAAAGAS,KXACTBLUETOP,KXGOOGSHARE,KXANTHSHARE,KXDEEPSHARE,KXLLM1,KXTRUMPPHOTO,KXTRUTHSOCIAL,KXTOKENUSE,KXHORMUZWEEKLY,KXTRUMPNUMSTATES,KXAPRPOTUS,KXKEVCOUNT,KXNVDACEO
-      # Sizes are chosen per side by edge (--sizes supersedes --size). Bids are capped at
-      # 3c: 1-3c quotes earned ~0.6 $/day per $ resting vs ~0.07 at 5-10c, and the 5-10c
-      # fills caused most losses. The worst single fill is $15 (1000 x 1.5c or 500 x 3c),
-      # $20 per event, so the $85 daily fill cap allows 5 worst-case fills. Replay on
-      # 11-22 books: 11 sides, $117.50 resting, ~$36/day est. reward vs ~$15/day
-      # modelled fill cost (was 3 sides, $22.50, $10/day).
-      - --size=250
-      - --sizes=250,500,1000
-      - --max-price=0.03
-      - --max-market-collateral=15
-      - --max-event-collateral=20
-      - --max-cash-fraction=0.8
-      - --max-daily-fill-cost=85
-      # 1500 contracts filled within 15s trip the kill switch; the default, 3 x the
-      # largest size (3000), is too loose.
-      - --group-limit=1500
-      # Weekly data-release markets (token usage, Truth Social posts, nominations,
-      # model share) get swept as their outcome firms up in the last ~3 days before
-      # close; Nov 20-21 losses on those were ~$58.
-      - --min-hours=72
-      # Estimates track payouts ($2.94 paid vs $2.95 est; 11-21 programs paid as
-      # estimated), so a 1.5 margin on the projection lets in programs the 2x margin
-      # dropped (research 11-21: about +$6.60/day est on +$50 collateral).
-      - --payout-margin=1.5
-      # Other LIP bots stack the planned levels within minutes (11-22: 8 positive-edge
-      # sides at 08:49, 1 still quotable by 09:50), so re-plan hourly. Each replan is
-      # ~3.5 min of no quotes at 4000 books.
-      - --replan-minutes=60
-      # Unattended: automatic kills clear after 30 min (daily cap at UTC
-      # midnight, UI kills wait for a human); skip sides whose expected sweep
-      # cost beats the reward (observed sweeps, floored by measured base rates
-      # for busy/moving markets: --hazard-prior), and sides whose price slid
-      # >= 1c over 48h. Contracts the bot gets filled on are sold back into the
-      # bid 30 min later (reduce-only IoC) to free the cash.
-      - --auto-resume-minutes=30
-      - --fill-cooldown-minutes=240
-      - --tape-days=7
-      - --hazard-prior
-      - --min-sweep=200
-      - --max-slide=0.01
-      - --offload-after-minutes=30
       - --db=/data/live.sqlite
     environment:
       <<: *kalshi
@@ -206,7 +168,7 @@ services:
   # Control plane at kalshi.mpdavis.com (tailnet-only, no forward auth). Reads
   # the other services' databases. It mounts the volume read-write for its two writes:
   # the kill switch writes /data/live.sqlite.halted and cancels resting bot orders, and
-  # settings edits write overrides to /data/settings.sqlite.
+  # settings edits write /data/settings.sqlite (seeded from kalshi-settings.json when empty).
   kalshi-ui:
     <<: *hardening
     image: ghcr.io/mpdavis/kalshi-trader:1.0.172
@@ -228,6 +190,7 @@ services:
       # trusts no proxy for X-Forwarded-For: logs show the proxy's address, the client's claim beside it.
     volumes:
       - kalshi:/data
+      - ./kalshi-settings.json:/config/kalshi-settings.json:ro
     tmpfs:
       - /tmp:size=64m
     cpus: 0.5
@@ -250,9 +213,10 @@ volumes:
   # Not `data`: QuantDinger's old trading_data volume still holds its files.
   state:
   # SQLite databases for the recorder (lip.sqlite), the paused shadow engine
-  # (shadow.sqlite, history only) and live engine (live.sqlite, plus live.sqlite.halted after
-  # a kill-switch trip). Losing it loses research history only; nothing in it is
-  # needed to trade.
+  # (shadow.sqlite, history only), the live engine (live.sqlite, plus live.sqlite.halted
+  # after a kill-switch trip) and the settings (settings.sqlite). Losing it loses history
+  # and any settings change not yet committed to kalshi-settings.json: a fresh volume's
+  # settings are seeded from that file (and the page says so until acknowledged).
   kalshi:
 
 networks:

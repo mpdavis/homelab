@@ -1,0 +1,395 @@
+{
+  "format": "kalshi-trader-settings",
+  "schema": 1,
+  "services": {
+    "live": {
+      "auto_resume_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 30.0,
+        "version": 11
+      },
+      "event_cooldown_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "exclude_prefixes": {
+        "actor": "operator",
+        "reason": "Item 50: the period pull (PR #90, 1.0.157, period_pull_minutes 120) replaces the v9 stopgap list of 158 November alt-data series. Replay 11-20..12-02: it avoids the 4 APP fills ($32.36) for $7.62 of reward forfeited (net +$24.66), while excluding the families outright roughly breaks even ($33.39 earned after period end vs $32.36 lost). The sweep block (PR #89, 1.0.155) is live too. KXRT, KXYTVIEWSHIGH and KXMAXSHIPSHORMUZ stay excluded.",
+        "value": "KXAAAGAS,KXACTBLUETOP,KXGOOGSHARE,KXANTHSHARE,KXDEEPSHARE,KXLLM1,KXTRUMPPHOTO,KXTRUTHSOCIAL,KXTOKENUSE,KXHORMUZWEEKLY,KXTRUMPNUMSTATES,KXAPRPOTUS,KXKEVCOUNT,KXNVDACEO,KXYTVIEWSW,KXYTVIEWSHIGH,KXMAXSHIPSHORMUZ,KXRT",
+        "version": 10
+      },
+      "fill_cooldown_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 240.0,
+        "version": 11
+      },
+      "fill_cost_weight": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "1",
+        "version": 11
+      },
+      "group_limit": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "1500",
+        "version": 11
+      },
+      "hazard_prior": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": true,
+        "version": 11
+      },
+      "improve": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": false,
+        "version": 11
+      },
+      "independent_event_series": {
+        "actor": "operator",
+        "reason": "Item 33: the KXRT 1c cap (v7, 11-26 11:29 CT) held for a day: 0 KXRT fills since, no KXRT order above 1c, no errors; KXRT programs earned ~$3.39 after the cooldown exemption and paid. RT research (PR #64): KXRT films are independent (95% vs 94% base rate) and the slide filter blocks 55% of good KXRT side-hours without cutting fills, so treat each KXRT event as its own series.",
+        "value": "KXRT",
+        "version": 8
+      },
+      "max_books": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 4000,
+        "version": 11
+      },
+      "max_cash_fraction": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.8",
+        "version": 11
+      },
+      "max_completion_boost": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "4",
+        "version": 11
+      },
+      "max_daily_fill_cost": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "85",
+        "version": 11
+      },
+      "max_drift": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "max_event_collateral": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "20",
+        "version": 11
+      },
+      "max_market_collateral": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "15",
+        "version": 11
+      },
+      "max_markets_per_series": {
+        "actor": "operator",
+        "reason": "Item 22: pause a whole series for 240 min after a purchase fill, and keep at most 5 markets per series in the plan. A 240-min replay of 11-24 keeps 2 of 6 KXYTVIEWSW sweeps ($20 vs $55); that series held 114 of 300 plan rows.",
+        "value": 5,
+        "version": 4
+      },
+      "max_price": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.03",
+        "version": 11
+      },
+      "max_slide": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.01",
+        "version": 11
+      },
+      "max_total_collateral": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "max_trades_per_week": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "max_volume": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "min_company": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0",
+        "version": 11
+      },
+      "min_edge": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0",
+        "version": 11
+      },
+      "min_hours": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 72.0,
+        "version": 11
+      },
+      "min_payout": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "1",
+        "version": 11
+      },
+      "min_sweep": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "200",
+        "version": 11
+      },
+      "offload_after_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 30.0,
+        "version": 11
+      },
+      "payout_cushion": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.05",
+        "version": 11
+      },
+      "payout_margin": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "1.5",
+        "version": 11
+      },
+      "period_pull_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 120.0,
+        "version": 11
+      },
+      "replan_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 60.0,
+        "version": 11
+      },
+      "series_cooldown_exclude": {
+        "actor": "operator",
+        "reason": "KXRT films are independent: on 60 days of tape a cross-film sweep within 4 h follows 95% of the time vs a 94% base rate, and 0 of our 4 KXRT fills had two films within 4 h (PR #62 analysis). The series cooldown paused RT-VIO-90, the top plan row on a $100/day program, for 4 h after an RT-FOC-22 fill on 11-26. A fill still cools its own film.",
+        "value": "KXRT",
+        "version": 5
+      },
+      "series_cooldown_minutes": {
+        "actor": "operator",
+        "reason": "Item 22: pause a whole series for 240 min after a purchase fill, and keep at most 5 markets per series in the plan. A 240-min replay of 11-24 keeps 2 of 6 KXYTVIEWSW sweeps ($20 vs $55); that series held 114 of 300 plan rows.",
+        "value": 240.0,
+        "version": 4
+      },
+      "series_max_price": {
+        "actor": "operator",
+        "reason": "Item 33 (RT research, PR #64): on KXRT, release-week sides last traded at 2-3c are swept 1.4-3.2x/day vs 0.3-0.5x at 1c. Cap KXRT bids at 1c. A tightening: no KXRT quote is above 1c now, so it guards the per-film exemptions that come next.",
+        "value": "KXRT=0.01",
+        "version": 7
+      },
+      "series_prior": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": true,
+        "version": 11
+      },
+      "sides": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "yes,no",
+        "version": 11
+      },
+      "size": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "250",
+        "version": 11
+      },
+      "sizes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "250,500,1000",
+        "version": 11
+      },
+      "sweep_block_min_count": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "500",
+        "version": 11
+      },
+      "sweep_block_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 120.0,
+        "version": 11
+      },
+      "sweep_pull_max_price": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.10",
+        "version": 11
+      },
+      "sweep_pull_min_count": {
+        "actor": "operator",
+        "reason": "Item 26: turn on the sibling-sweep pull. Replay 11-21..26 (25 fills): at 1000 contracts / 30 min it avoids the same 8 fills ($14.90 loss) as the 200/60 defaults but pulls 2.6% of quoted time ($4.91 reward) instead of 8.8% ($17.76).",
+        "value": "1000",
+        "version": 6
+      },
+      "sweep_pull_minutes": {
+        "actor": "operator",
+        "reason": "Item 26: turn on the sibling-sweep pull. Replay 11-21..26 (25 fills): at 1000 contracts / 30 min it avoids the same 8 fills ($14.90 loss) as the 200/60 defaults but pulls 2.6% of quoted time ($4.91 reward) instead of 8.8% ($17.76).",
+        "value": 30.0,
+        "version": 6
+      },
+      "sweep_slack": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.02",
+        "version": 11
+      },
+      "tape_days": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 7.0,
+        "version": 11
+      },
+      "tickers": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "top": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 100,
+        "version": 11
+      }
+    },
+    "recorder": {
+      "discount": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.5",
+        "version": 11
+      },
+      "exclude_prefixes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "improve": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": false,
+        "version": 11
+      },
+      "max_books": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 1500,
+        "version": 11
+      },
+      "max_markets": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 1000,
+        "version": 11
+      },
+      "max_price": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.15",
+        "version": 11
+      },
+      "max_volume": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "100",
+        "version": 11
+      },
+      "min_hours": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 24.0,
+        "version": 11
+      },
+      "min_payout": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "1",
+        "version": 11
+      },
+      "payout_cushion": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "0.05",
+        "version": 11
+      },
+      "payout_margin": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "2",
+        "version": 11
+      },
+      "rescan_minutes": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 60.0,
+        "version": 11
+      },
+      "size": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "100",
+        "version": 11
+      },
+      "target": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": "1000",
+        "version": 11
+      },
+      "tickers": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": null,
+        "version": 11
+      },
+      "top": {
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
+        "value": 300,
+        "version": 11
+      }
+    }
+  },
+  "version": 11
+}
