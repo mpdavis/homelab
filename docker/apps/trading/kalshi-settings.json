@@ -4,14 +4,14 @@
   "services": {
     "live": {
       "auto_resume_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 30.0,
         "version": 11
       },
       "event_cooldown_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
@@ -22,32 +22,32 @@
         "version": 10
       },
       "fill_cooldown_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 240.0,
         "version": 11
       },
       "fill_cost_weight": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "1",
         "version": 11
       },
       "group_limit": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "1500",
         "version": 11
       },
       "hazard_prior": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": true,
         "version": 11
       },
       "improve": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": false,
         "version": 11
       },
@@ -58,44 +58,44 @@
         "version": 8
       },
       "max_books": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 4000,
         "version": 11
       },
       "max_cash_fraction": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.8",
         "version": 11
       },
       "max_completion_boost": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "4",
         "version": 11
       },
       "max_daily_fill_cost": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "85",
         "version": 11
       },
       "max_drift": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
       "max_event_collateral": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "20",
         "version": 11
       },
       "max_market_collateral": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "15",
         "version": 11
       },
@@ -106,92 +106,92 @@
         "version": 4
       },
       "max_price": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.03",
         "version": 11
       },
       "max_slide": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.01",
         "version": 11
       },
       "max_total_collateral": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
       "max_trades_per_week": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
       "max_volume": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
       "min_company": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0",
         "version": 11
       },
       "min_edge": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0",
         "version": 11
       },
       "min_hours": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 72.0,
         "version": 11
       },
       "min_payout": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "1",
         "version": 11
       },
       "min_sweep": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "200",
         "version": 11
       },
       "offload_after_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 30.0,
         "version": 11
       },
       "payout_cushion": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.05",
         "version": 11
       },
       "payout_margin": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "1.5",
         "version": 11
       },
       "period_pull_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 120.0,
         "version": 11
       },
       "replan_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 60.0,
         "version": 11
       },
@@ -214,44 +214,44 @@
         "version": 7
       },
       "series_prior": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": true,
         "version": 11
       },
       "sides": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "yes,no",
         "version": 11
       },
       "size": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "250",
         "version": 11
       },
       "sizes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "250,500,1000",
         "version": 11
       },
       "sweep_block_min_count": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "500",
         "version": 11
       },
       "sweep_block_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 120.0,
         "version": 11
       },
       "sweep_pull_max_price": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.10",
         "version": 11
       },
@@ -268,124 +268,124 @@
         "version": 6
       },
       "sweep_slack": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.02",
         "version": 11
       },
       "tape_days": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 7.0,
         "version": 11
       },
       "tickers": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
       "top": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 100,
         "version": 11
       }
     },
     "recorder": {
       "discount": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.5",
         "version": 11
       },
       "exclude_prefixes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
       "improve": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": false,
         "version": 11
       },
       "max_books": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 1500,
         "version": 11
       },
       "max_markets": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 1000,
         "version": 11
       },
       "max_price": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.15",
         "version": 11
       },
       "max_volume": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "100",
         "version": 11
       },
       "min_hours": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 24.0,
         "version": 11
       },
       "min_payout": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "1",
         "version": 11
       },
       "payout_cushion": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "0.05",
         "version": 11
       },
       "payout_margin": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "2",
         "version": 11
       },
       "rescan_minutes": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 60.0,
         "version": 11
       },
       "size": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "100",
         "version": 11
       },
       "target": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": "1000",
         "version": 11
       },
       "tickers": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": null,
         "version": 11
       },
       "top": {
-        "actor": "owner",
-        "reason": "Explicit settings (model C, step 1): every value in force written once; no value changes",
+        "actor": "operator",
+        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 300,
         "version": 11
       }
