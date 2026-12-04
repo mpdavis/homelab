@@ -11,6 +11,10 @@
         icon: radarr.png
         href: https://radarr.mpdavis.com
         description: Movie management
+    - HolyArrs:
+        icon: mdi-shimmer
+        href: https://holyarrs.mpdavis.com
+        description: Movies, shows & music in one app (evaluating)
     - Seerr:
         icon: overseerr.png
         href: https://seerr.mpdavis.com
