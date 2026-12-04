@@ -42,6 +42,7 @@ services:
       - ecm.mpdavis.com:10.0.1.57
       - gridiron.mpdavis.com:10.0.1.57
       - home.mpdavis.com:10.0.1.57
+      - holyarrs.mpdavis.com:10.0.1.57
       - listenarr.mpdavis.com:10.0.1.57
       - mousehole.mpdavis.com:10.0.1.57
       - paperless.mpdavis.com:10.0.1.57

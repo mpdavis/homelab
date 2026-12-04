@@ -27,6 +27,7 @@ variable "records" {
     sonarr         = "compose_tailnet"
     radarr         = "compose_tailnet"
     listenarr      = "compose_tailnet"
+    holyarrs       = "compose_tailnet"
     paperless      = "compose_tailnet"
     ai             = "compose_tailnet"
     trading        = "compose_tailnet"

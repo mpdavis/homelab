@@ -90,6 +90,15 @@ radarr.mpdavis.com {
 	}
 }
 
+# No forward auth: HolyArrs has its own login, and its API clients use keys they
+# could not get past Authentik with. Its live updates stream, so responses are
+# not buffered.
+holyarrs.mpdavis.com {
+	reverse_proxy holyarrs:6262 {
+		flush_interval -1
+	}
+}
+
 listenarr.mpdavis.com {
 	route {
 		import authentik

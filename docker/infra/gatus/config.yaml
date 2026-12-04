@@ -61,6 +61,12 @@ endpoints:
     group: external-open
     url: https://kalshi.mpdavis.com/
     conditions: *open-conditions
+  - name: holyarrs
+    group: external-open
+    # Root is the sign-in page; /healthz is unauthenticated and goes 503 when
+    # the app's database is unreachable, which a login page would not show.
+    url: https://holyarrs.mpdavis.com/healthz
+    conditions: *open-conditions
   # LAN hosts outside Docker, served by this host's Caddy.
   - name: birdnet
     group: external-open
@@ -227,6 +233,11 @@ endpoints:
     group: dns
     url: "1.1.1.1"
     dns: {query-type: A, query-name: listenarr.mpdavis.com}
+    conditions: *compose-tailnet-dns
+  - name: dns-holyarrs
+    group: dns
+    url: "1.1.1.1"
+    dns: {query-type: A, query-name: holyarrs.mpdavis.com}
     conditions: *compose-tailnet-dns
   - name: dns-paperless
     group: dns
