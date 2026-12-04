@@ -232,7 +232,7 @@ services:
       - proxy
 
   unpackerr:
-    image: ghcr.io/unpackerr/unpackerr:v0.16.1
+    image: ghcr.io/unpackerr/unpackerr:v1.1.0
     restart: unless-stopped
     # The uid that owns the media share, so extracted files land with the
     # ownership qbittorrent and the *arrs expect.
