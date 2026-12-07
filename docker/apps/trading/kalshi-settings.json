@@ -29,9 +29,9 @@
       },
       "fill_cost_weight": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "1",
-        "version": 11
+        "reason": "Item 52, replay study PR #99 (research/idle-cash-levers-2026-12-07.md). 12-07: 10 quotes, $78 resting of a $318 budget. max_price 0.03->0.06: +$1.93 to +$3.41/day, 0 added fills in 21 days (edge test already turns down the losing 4-6c sides). fill_cost_weight 1->0.5: the model charges edge-rejected sides 6-50x what the tape lost; real fills lose 47% after sell-back. +$4.31 to +$5.88/day; 0.25 is unsafe. Together +$9.89 to +$10.41/day replayed, worst added day +$1.49. Guards, sizes, $15/$20 caps ",
+        "value": "0.5",
+        "version": 12
       },
       "group_limit": {
         "actor": "operator",
@@ -107,9 +107,9 @@
       },
       "max_price": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "0.03",
-        "version": 11
+        "reason": "Item 52, replay study PR #99 (research/idle-cash-levers-2026-12-07.md). 12-07: 10 quotes, $78 resting of a $318 budget. max_price 0.03->0.06: +$1.93 to +$3.41/day, 0 added fills in 21 days (edge test already turns down the losing 4-6c sides). fill_cost_weight 1->0.5: the model charges edge-rejected sides 6-50x what the tape lost; real fills lose 47% after sell-back. +$4.31 to +$5.88/day; 0.25 is unsafe. Together +$9.89 to +$10.41/day replayed, worst added day +$1.49. Guards, sizes, $15/$20 caps ",
+        "value": "0.06",
+        "version": 12
       },
       "max_slide": {
         "actor": "operator",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 11
+  "version": 12
 }
