@@ -201,7 +201,7 @@ services:
   # downloaders arrive paused, so nothing here competes for the same releases
   # until the switch is made.
   holyarrs:
-    image: holyarrs/holyarrs:1.3.29
+    image: holyarrs/holyarrs:1.3.32
     restart: unless-stopped
     # No `user:` — the image drops to PUID/PGID itself.
     environment:
