@@ -107,9 +107,9 @@
       },
       "max_price": {
         "actor": "operator",
-        "reason": "Item 52, replay study PR #99 (research/idle-cash-levers-2026-12-07.md). 12-07: 10 quotes, $78 resting of a $318 budget. max_price 0.03->0.06: +$1.93 to +$3.41/day, 0 added fills in 21 days (edge test already turns down the losing 4-6c sides). fill_cost_weight 1->0.5: the model charges edge-rejected sides 6-50x what the tape lost; real fills lose 47% after sell-back. +$4.31 to +$5.88/day; 0.25 is unsafe. Together +$9.89 to +$10.41/day replayed, worst added day +$1.49. Guards, sizes, $15/$20 caps ",
-        "value": "0.06",
-        "version": 12
+        "reason": "Daily review 12-08: since v12 (09:49 CT 12-07) both fills above 3c were sweeps on December monthly-data ladders, KXONPOS-T112 NO 6c (-$9.46) and KXSODAARRAY-T94 NO 5c (-$6.91): YES takers bought 488 and 1,185 at 94-95c, then the price went to 99c. The replay expected 0 such fills in 21 days. Sides above 3c earned about $7.11 in that time against -$16.37. Back to 3c. fill_cost_weight stays 0.5 under watch.",
+        "value": "0.03",
+        "version": 13
       },
       "max_slide": {
         "actor": "operator",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 12
+  "version": 13
 }
