@@ -263,7 +263,7 @@ services:
       - proxy
 
   unpackerr:
-    image: ghcr.io/unpackerr/unpackerr:v0.16.1
+    image: ghcr.io/unpackerr/unpackerr:v1.1.0
     restart: unless-stopped
     # The uid that owns the media share, so extracted files land with the
     # ownership qbittorrent and the *arrs expect.
@@ -278,6 +278,10 @@ services:
     environment:
       TZ: America/Chicago
       UN_LOG_FILE: ""
+      # v1 serves a web UI whenever listen_addr is set, and the 0.x config file
+      # on the volume sets it. Left on, the first start logs a plaintext admin
+      # password and rewrites that file in a format 0.16 cannot read back.
+      UN_WEBSERVER_LISTEN_ADDR: ""
       UN_INTERVAL: 2m
       UN_SONARR_0_URL: http://sonarr:8989
       UN_SONARR_0_API_KEY: ${SONARR_API_KEY:?resolved by doco-cd from external_secrets}
