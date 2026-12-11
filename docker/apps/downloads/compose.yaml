@@ -230,7 +230,7 @@ services:
   # Finds the torrents qbittorrent already has on other trackers and adds them
   # as hardlinks to the same data. No web UI in v6; config is cross-seed.js.
   cross-seed:
-    image: ghcr.io/cross-seed/cross-seed:6.13.9
+    image: ghcr.io/cross-seed/cross-seed:6.13.10
     restart: unless-stopped
     # qbittorrent's uid, so the link directories it creates on the media share
     # are writable by qbittorrent.
