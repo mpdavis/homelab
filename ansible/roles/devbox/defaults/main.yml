@@ -53,14 +53,19 @@ devbox_packages:
   - wget
   - zsh
 
-# Node is system-wide rather than under mise because the agent CLIs below are
-# global npm packages that must resolve in the non-interactive shells agents
-# spawn. Major-only pin: it names a NodeSource apt channel, so Renovate's
-# node-version datasource would rewrite it into something that is not one.
+# Node is system-wide rather than under mise because opencode below is a global
+# npm package that must resolve in the non-interactive shells agents spawn.
+# Major-only pin: it names a NodeSource apt channel, so Renovate's node-version
+# datasource would rewrite it into something that is not one.
 devbox_node_major: "24"
 
-# renovate: datasource=npm depName=@anthropic-ai/claude-code
-devbox_claude_code_version: "2.1.341"
+# Unpinned, and deliberately not the npm package: a global npm install is
+# root-owned here, so Claude Code's background auto-update cannot write it and
+# the version sits still between playbook runs. The native install lives under
+# the user's home and keeps itself current, so there is nothing for Renovate
+# to bump. Channel is `latest`; `bash -s stable` would follow the stable one.
+devbox_claude_install_url: https://claude.ai/install.sh
+
 # renovate: datasource=npm depName=opencode-ai
 devbox_opencode_version: "1.19.6"
 
