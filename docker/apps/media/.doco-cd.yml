@@ -1,0 +1,5 @@
+external_secrets:
+  # Plex claim token from https://plex.tv/claim. Consumed only on plex's first
+  # start, while /config holds no server token, but the secret has to keep
+  # existing or every later deploy of this stack fails on ${PLEX_CLAIM:?}.
+  PLEX_CLAIM: 44c5bf30-2bee-435d-879c-b51d013e99e7

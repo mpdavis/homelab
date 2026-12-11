@@ -3,6 +3,10 @@
         icon: emby.png
         href: https://emby.mpdavis.com
         description: Media server
+    - Plex:
+        icon: plex.png
+        href: https://plex.mpdavis.com
+        description: Media server
     - Sonarr:
         icon: sonarr.png
         href: https://sonarr.mpdavis.com

@@ -35,6 +35,7 @@ services:
       - emby.mpdavis.com:10.0.1.56
       - iam.mpdavis.com:10.0.1.56
       - ntfy.mpdavis.com:10.0.1.56
+      - plex.mpdavis.com:10.0.1.56
       - seerr.mpdavis.com:10.0.1.56
       - thumbs.mpdavis.com:10.0.1.56
       - ai.mpdavis.com:10.0.1.57
