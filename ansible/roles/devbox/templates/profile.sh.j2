@@ -15,4 +15,8 @@ if [ -r "$HOME/.config/devbox/env" ]; then
     . "$HOME/.config/devbox/env"
 fi
 
+# Where the read-only tokens in that file are good; docs/devbox.md#homelab-access.
+export GRAFANA_URL={{ devbox_grafana_url }}
+export PROXMOX_URL={{ devbox_proxmox_url }}
+
 export EDITOR=vim

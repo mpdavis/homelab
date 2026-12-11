@@ -146,12 +146,15 @@ Autonomy is tiered, and each tier is enforced by what the agent can call:
 | T3 config | anything persistent | PR; a human merges |
 
 Host commands go over SSH as a user `hob` whose `authorized_keys` entry is
-`command="/usr/local/bin/hob-action",restrict`. `hob-action` accepts only
-allowlisted verbs and arguments, and is installed by its own Ansible role.
+`command="/usr/local/bin/agent-action",restrict`. `agent-action` accepts only
+allowlisted verbs and arguments, and is installed by its own Ansible role,
+`agent_access`. The devbox has an account of its own on the same terms
+([devbox.md](devbox.md#homelab-access)), so a verb added for Hob reaches the
+devbox too unless the script checks `$USER`. That matters once T1 verbs land.
 
 - No docker-socket-proxy with write access: container create is root
   on the host, and a proxy cannot allow restart without it
-- `hob-action inspect` drops `Config.Env`. doco-cd injects secrets as
+- `agent-action inspect` drops `Config.Env`. doco-cd injects secrets as
   environment variables; without the filter every one of them would land in
   the agent's context and in API requests
 - VM reboots go through a Proxmox API token whose role grants `VM.PowerMgmt`
@@ -178,7 +181,7 @@ both of us can read and correct it, not in an opaque memory store.
 2. **Read-only agent** — Hob as a Discord bot; T0 only; posts an investigation
    into each new post, answers replies, writes IRM resolution notes
 3. **Pull requests** — the GitHub App; T3
-4. **Host actions** — `hob-action`, the Proxmox token, approval buttons; T1
+4. **Host actions** — `agent-action`, the Proxmox token, approval buttons; T1
    and T2
 5. **Proactive work** — a daily sweep (Gatus, disk trends, the doco-cd image
    leak, pending reboots, failing Renovate PRs, cert expiry) and a weekly

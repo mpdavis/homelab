@@ -45,6 +45,24 @@ containers, and querying APIs is fine.
 
 Start broad, then narrow to the failing service.
 
+**On the devbox**, `ssh root@...` is refused: it has no root on the hosts. The host
+commands below have read-only equivalents through `agent-action`
+(`docs/devbox.md#homelab-access`), with `apps` or `infra` naming the host:
+
+```sh
+ssh apps ps
+ssh apps logs <container> 30m 200                 # [since] [tail, up to 2000]
+ssh apps inspect <container> | jq '.[0].State'    # Config.Env is removed
+ssh apps df
+ssh infra journal docker 2h                       # unit [since]
+ssh apps logs <doco-cd container> 1h 2000 | cut -d' ' -f2- | jq -r ...
+```
+
+`logs` prefixes every line with a timestamp, hence the `cut` before doco-cd's JSON
+reaches `jq`. doco-cd's container name changes with each self-update; `ssh apps ps`
+shows it. Anything else on a host, such as `showmount` or reading a file, has no
+equivalent: name it in the report as a check for the laptop.
+
 1. **Gatus** — what is failing right now, and since when:
 
    ```sh
