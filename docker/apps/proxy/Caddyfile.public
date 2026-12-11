@@ -59,6 +59,11 @@ ntfy.mpdavis.com {
 	reverse_proxy 10.0.1.58:8080
 }
 
+plex.mpdavis.com {
+	import crowdsec
+	reverse_proxy plex:32400
+}
+
 seerr.mpdavis.com {
 	import crowdsec
 	reverse_proxy seerr:5055

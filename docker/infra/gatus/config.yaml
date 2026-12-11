@@ -25,6 +25,10 @@ endpoints:
     group: external-open
     url: https://emby.mpdavis.com/
     conditions: *open-conditions
+  - name: plex
+    group: external-open
+    url: https://plex.mpdavis.com/
+    conditions: *open-conditions
   - name: seerr
     group: external-open
     url: https://seerr.mpdavis.com/
@@ -168,6 +172,11 @@ endpoints:
     group: dns
     url: "1.1.1.1"
     dns: {query-type: A, query-name: emby.mpdavis.com}
+    conditions: *public-dns
+  - name: dns-plex
+    group: dns
+    url: "1.1.1.1"
+    dns: {query-type: A, query-name: plex.mpdavis.com}
     conditions: *public-dns
   - name: dns-iam
     group: dns

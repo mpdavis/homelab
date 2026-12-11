@@ -97,6 +97,44 @@ services:
     volumes:
       - emby-config:/config:ro
 
+  plex:
+    image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+    restart: unless-stopped
+    # The image's s6 init drops to PLEX_UID/PLEX_GID itself; 1000 is what owns
+    # the media tree the downloads stack writes. It also ships its own
+    # healthcheck, so this stack declares none.
+    environment:
+      TZ: America/Chicago
+      PLEX_UID: "1000"
+      PLEX_GID: "1000"
+      # Clients get their connection URLs from plex.tv, which would otherwise
+      # only ever learn the container's bridge address. Nothing reaches plex
+      # except through the public Caddy, so advertise that instead.
+      ADVERTISE_IP: https://plex.mpdavis.com:443
+      # Read only on first start, while /config holds no server token. Behind a
+      # reverse proxy the setup wizard is unreachable — Plex sees Caddy's
+      # address, not localhost — so an unclaimed server could never be adopted.
+      PLEX_CLAIM: ${PLEX_CLAIM:?resolved by doco-cd from external_secrets}
+    # NVENC/NVDEC for transcoding, as for emby. Plex only uses it with an
+    # active Plex Pass; without one it falls back to software transcoding.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids: [nvidia.com/gpu=all]
+              capabilities: [gpu]
+    volumes:
+      - plex-config:/config
+      - plex-transcode:/transcode
+      - type: volume
+        source: media
+        target: /media
+        volume:
+          nocopy: true
+    networks:
+      - proxy
+
 volumes:
   # SQLite database.
   config:
@@ -104,7 +142,12 @@ volumes:
   metadata:
   # Emby's database, metadata and logs.
   emby-config:
-  # Emby's libraries and audiobookshelf's /media/audiobooks and
+  # Plex's database, metadata and logs.
+  plex-config:
+  # Transcoding scratch. The image declares /transcode a volume, so without a
+  # named one every recreate would leave an anonymous volume behind.
+  plex-transcode:
+  # Emby's and plex's libraries, and audiobookshelf's /media/audiobooks and
   # /media/podcasts, where the downloads stack writes. The NAS offers NFSv3
   # only.
   media:

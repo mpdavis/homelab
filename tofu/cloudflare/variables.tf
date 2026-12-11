@@ -12,6 +12,7 @@ variable "records" {
     seerr          = "public"
     audiobookshelf = "public"
     emby           = "public"
+    plex           = "public"
     ntfy           = "public"
     status         = "public"
     iam            = "public"
