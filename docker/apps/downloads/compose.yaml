@@ -247,6 +247,10 @@ services:
     environment:
       TZ: America/Chicago
       UN_LOG_FILE: ""
+      # v1 serves a web UI whenever listen_addr is set, and the 0.x config file
+      # on the volume sets it. Left on, the first start logs a plaintext admin
+      # password and rewrites that file in a format 0.16 cannot read back.
+      UN_WEBSERVER_LISTEN_ADDR: ""
       UN_INTERVAL: 2m
       UN_SONARR_0_URL: http://sonarr:8989
       UN_SONARR_0_API_KEY: ${SONARR_API_KEY:?resolved by doco-cd from external_secrets}
