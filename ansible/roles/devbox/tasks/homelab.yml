@@ -1,0 +1,78 @@
+---
+# Read-only reach into the rest of the homelab, drawn so that none of it reaches
+# the Bitwarden project the Docker hosts' doco-cd token reads. See
+# docs/devbox.md#homelab-access.
+
+# The public half goes into agent_access_users by hand: the Docker hosts are
+# configured by another playbook, which must not need this box to be up.
+- name: Generate the key the Docker hosts authorize for agent-action
+  ansible.builtin.command:
+    cmd: "ssh-keygen -q -t ed25519 -N '' -C devbox@homelab -f {{ devbox_agent_key }}"
+    creates: "{{ devbox_agent_key }}"
+  become_user: "{{ devbox_user }}"
+
+# A block, not a template: the user's own entries (GitHub's, for one) share
+# the file.
+- name: Point ssh at the Docker hosts' agent accounts
+  ansible.builtin.blockinfile:
+    path: "/home/{{ devbox_user }}/.ssh/config"
+    marker: "# {mark} ANSIBLE MANAGED BLOCK (homelab hosts)"
+    block: "{{ lookup('ansible.builtin.template', 'ssh_config.j2') }}"
+    create: true
+    owner: "{{ devbox_user }}"
+    group: "{{ devbox_user }}"
+    mode: "0600"
+
+- name: Read the installed mcp-grafana version
+  ansible.builtin.command: /usr/local/bin/mcp-grafana --version
+  register: devbox_mcp_grafana_current
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Install mcp-grafana
+  ansible.builtin.unarchive:
+    src: "https://github.com/grafana/mcp-grafana/releases/download/{{ devbox_mcp_grafana_version }}/mcp-grafana_Linux_x86_64.tar.gz"
+    dest: /usr/local/bin
+    remote_src: true
+    include:
+      - mcp-grafana
+    mode: "0755"
+  when: devbox_mcp_grafana_current.stdout | default('') != devbox_mcp_grafana_version | regex_replace('^v', '')
+  register: devbox_mcp_grafana_install
+  until: devbox_mcp_grafana_install is success
+  retries: 3
+  delay: 5
+
+- name: Check whether Claude Code has the Grafana MCP server
+  ansible.builtin.command:
+    argv:
+      - jq
+      - --exit-status
+      - .mcpServers | has("grafana")
+      - "/home/{{ devbox_user }}/.claude.json"
+  become_user: "{{ devbox_user }}"
+  register: devbox_mcp_grafana_registered
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+# No env in the server's entry: a stdio server inherits Claude Code's
+# environment, which carries GRAFANA_URL and the token from devbox.sh, and that
+# keeps the token out of ~/.claude.json. --disable-write duplicates the Viewer
+# role, and keeps the write tools out of the agent's tool list.
+- name: Register the Grafana MCP server for every project
+  ansible.builtin.command:
+    argv:
+      - "/home/{{ devbox_user }}/.local/bin/claude"
+      - mcp
+      - add
+      - --scope
+      - user
+      - grafana
+      - --
+      - /usr/local/bin/mcp-grafana
+      - --disable-write
+  become_user: "{{ devbox_user }}"
+  when: devbox_mcp_grafana_registered.rc != 0
+  changed_when: true

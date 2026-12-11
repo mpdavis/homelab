@@ -1,0 +1,12 @@
+---
+# Gives the agents, Hob (docs/sre-agent.md) and the devbox (docs/devbox.md),
+# read-only access to the Docker hosts through the agent-action forced command.
+# Also part of docker-host.yml; this runs just that, without the Bitwarden prompt.
+#
+#   ansible-playbook playbooks/agent-access.yml
+
+- name: Agent access
+  hosts: docker
+  become: true
+  roles:
+    - agent_access

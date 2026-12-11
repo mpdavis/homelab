@@ -1,0 +1,13 @@
+{% for host in groups['docker'] %}
+Host {{ host }}
+    HostName {{ network.hosts[host] }}
+{% endfor %}
+
+# The forced command on these accounts is agent-action, so the remote command is
+# the whole interface: `ssh apps logs <container> 30m`.
+Host {{ (groups['docker'] + groups['docker'] | map('extract', network.hosts) | list) | join(' ') }}
+    User {{ devbox_agent_user }}
+    IdentityFile {{ devbox_agent_key }}
+    IdentitiesOnly yes
+    # A rebuilt VM has new host keys, which ssh then refuses: ssh-keygen -R it.
+    StrictHostKeyChecking accept-new

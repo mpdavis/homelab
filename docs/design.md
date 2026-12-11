@@ -234,6 +234,11 @@ is the correction.
   Ansible.
 - **Repos cloned over HTTPS** with `gh` as the credential helper, so one token
   covers clones and pushes with no per-host deploy key.
+- **Read-only reach into the homelab, and no Bitwarden.** Each Docker host
+  holds a token that reads every secret, so root there, or on a Proxmox node, would
+  reach it. The devbox instead gets the forced-command account Hob uses, a
+  Grafana Viewer token and a Proxmox `PVEAuditor` token
+  ([devbox.md](devbox.md#homelab-access)).
 - **Agent CLIs pinned** (`claude`, `opencode`) in `roles/devbox/defaults`, with
   Renovate tracking them the same way it tracks image tags.
 

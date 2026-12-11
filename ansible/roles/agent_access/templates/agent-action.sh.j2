@@ -2,14 +2,17 @@
 # {{ ansible_managed }}
 {% raw %}
 #
-# The forced command for Hob's SSH key (ansible/roles/hob_access). sshd runs
-# this instead of whatever Hob asked for, with the request in
-# SSH_ORIGINAL_COMMAND. Only the read-only verbs below run. The client side,
-# hob/hostcmd.py in mpdavis/hob, must agree with this file.
+# The forced command for every agent's SSH key (ansible/roles/agent_access):
+# Hob's and the devbox's. sshd runs this instead of whatever the agent asked
+# for, with the request in SSH_ORIGINAL_COMMAND. Only the read-only verbs below
+# run. Hob's client, hob/hostcmd.py in mpdavis/hob, must agree with this file.
+#
+# Every agent account runs this same script, so a verb added here reaches all of
+# them. A verb meant for one agent only has to check $USER.
 set -euo pipefail
 
 fail() {
-  echo "hob-action: $*" >&2
+  echo "agent-action: $*" >&2
   exit 2
 }
 

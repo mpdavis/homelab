@@ -20,7 +20,15 @@
       prompt: "GitHub PAT (repo scope — clones and pushes for every repo on the box)"
       private: true
     - name: devbox_claude_oauth_token
-      prompt: "Claude OAuth token from `claude setup-token` (blank to skip)"
+      prompt: "Claude OAuth token from `claude setup-token` (blank keeps the current one)"
+      private: true
+      default: ""
+    - name: devbox_grafana_token
+      prompt: "Grafana Viewer token (`tofu output -raw devbox_grafana_token` in tofu/grafana; blank keeps the current one)"
+      private: true
+      default: ""
+    - name: devbox_proxmox_token
+      prompt: "Proxmox audit token (`tofu output -raw devbox_proxmox_token` in tofu/proxmox; blank keeps the current one)"
       private: true
       default: ""
     - name: devbox_moshi_token
