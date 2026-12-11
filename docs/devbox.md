@@ -93,6 +93,28 @@ herdr needs its own binary on the remote and installs it on first connect; the
 Ansible role also installs it to `~/.local/bin/herdr`, so the box is usable
 directly over plain SSH before herdr has ever seen it.
 
+## Agent CLIs
+
+Claude Code is installed with its **native installer** (`https://claude.ai/install.sh`)
+as the devbox user, not as a global npm package. The npm install the role used to
+do was root-owned, so the CLI's background auto-update could not write its own
+package directory — the box silently sat on whatever version the last playbook run
+pinned. The native install puts the launcher at `~/.local/bin/claude`, which is on
+PATH ahead of `/usr/bin`, and updates itself on the `latest` channel —
+`/etc/profile.d/devbox.sh` no longer exports `DISABLE_AUTOUPDATER=1`, which was
+there only to stop the self-updater fighting the pinned npm install. There is no
+version to pin here, and the playbook only installs when that launcher is missing,
+so re-running it never drags the CLI backwards.
+
+The playbook also removes the old npm package once, after the native install
+succeeds. That deletes the binary a running Claude Code session is executing,
+which crashes it with a `Bus error` — so run the playbook from a plain shell the
+first time, not from an agent session on the box.
+
+opencode is still a pinned global npm package, bumped by Renovate from
+`ansible/roles/devbox/defaults/main.yml`. That is also why Node is installed
+system-wide rather than under mise.
+
 ## Shell
 
 zsh with oh-my-zsh and the spaceship prompt, installed by the role and

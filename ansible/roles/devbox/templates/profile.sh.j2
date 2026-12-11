@@ -15,7 +15,4 @@ if [ -r "$HOME/.config/devbox/env" ]; then
     . "$HOME/.config/devbox/env"
 fi
 
-# The claude CLI's self-updater would fight the pinned npm install.
-export DISABLE_AUTOUPDATER=1
-
 export EDITOR=vim

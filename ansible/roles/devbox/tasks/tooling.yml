@@ -40,16 +40,34 @@
   # the versions installed.
   failed_when: false
 
-- name: Install agent CLIs
-  ansible.builtin.command: "npm install --global {{ item.name }}@{{ item.version }}"
-  loop:
-    - { name: "@anthropic-ai/claude-code", version: "{{ devbox_claude_code_version }}" }
-    - { name: "opencode-ai", version: "{{ devbox_opencode_version }}" }
-  vars:
+- name: Record the globally installed npm package versions
+  ansible.builtin.set_fact:
     # default('{}', true) covers empty stdout as well as undefined — from_json
     # on "" is a hard failure.
-    __devbox_npm_installed: "{{ ((devbox_npm_global.stdout | default('{}', true) | from_json).dependencies | default({})) }}"
-  when: (__devbox_npm_installed[item.name] | default({})).version | default('') != item.version
+    devbox_npm_installed: "{{ ((devbox_npm_global.stdout | default('{}', true) | from_json).dependencies | default({})) }}"
+
+# noqa reason: curl | bash is the only install path Anthropic publishes for the
+# native build; get_url cannot resolve the platform binary or lay out versions/.
+- name: Install the Claude Code CLI  # noqa: command-instead-of-module
+  ansible.builtin.shell:
+    cmd: "set -o pipefail && curl -fsSL {{ devbox_claude_install_url }} | bash"
+    creates: "/home/{{ devbox_user }}/.local/bin/claude"
+    executable: /bin/bash
+  become_user: "{{ devbox_user }}"
+
+# The install this role used to do, root-owned under /usr/lib and so unwritable
+# by the auto-updater running as the devbox user. Removed after the native
+# install, not before, so an interrupted run never leaves the box without a
+# claude at all. Deleting the binary a running session is executing crashes
+# that session, so the first run of this should not come from one.
+- name: Remove the npm-installed Claude Code CLI
+  ansible.builtin.command: npm uninstall --global @anthropic-ai/claude-code
+  when: '"@anthropic-ai/claude-code" in devbox_npm_installed'
+  changed_when: true
+
+- name: Install opencode
+  ansible.builtin.command: "npm install --global opencode-ai@{{ devbox_opencode_version }}"
+  when: (devbox_npm_installed['opencode-ai'] | default({})).version | default('') != devbox_opencode_version
   changed_when: true
 
 - name: Read the installed gh version
