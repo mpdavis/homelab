@@ -27,8 +27,15 @@ endpoints:
     conditions: *open-conditions
   - name: plex
     group: external-open
-    url: https://plex.mpdavis.com/
-    conditions: *open-conditions
+    # Plex's / is the API root and answers 401 to an untokened request, so the
+    # shared 200 check can never pass. /identity needs no auth, and its
+    # claimed attribute also proves the server is still adopted into the
+    # account — unclaimed, it serves nothing but the setup wizard.
+    url: https://plex.mpdavis.com/identity
+    conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 48h"
+      - '[BODY] == pat(*claimed="1"*)'
   - name: seerr
     group: external-open
     url: https://seerr.mpdavis.com/
