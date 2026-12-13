@@ -59,9 +59,9 @@
       },
       "max_books": {
         "actor": "operator",
-        "reason": "Incident 12-12: kalshi-live restart loop since the 20:27 CT deploy. At max_books 8000 the start-up plan takes ~7 min (7,313 books at the full read rate), longer than the compose healthcheck allows before the first heartbeat (start_period 5m + 3 x 60s), so doco-cd restarted it as unhealthy at 20:31, 20:39 and 20:46 with no plan and no quotes. 4000 starts in ~3.5 min as before. Raise again after the healthcheck allows a longer start.",
-        "value": 4000,
-        "version": 24
+        "reason": "Back to 8000 (v17) now that 1.0.178 reads books 100 to a request (kalshi-trader #105, homelab #1239). The 21:05 CT start-up read 4,000 books in 1.8 s (was ~200 s) and planned in 70 s, the tape reads being most of it; 7,313 books add a few seconds, far inside the ~4 min the healthcheck allows before the first heartbeat (the v24 restart loop).",
+        "value": 8000,
+        "version": 25
       },
       "max_cash_fraction": {
         "actor": "operator",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 24
+  "version": 25
 }
