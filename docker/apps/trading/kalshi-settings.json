@@ -35,9 +35,9 @@
       },
       "group_limit": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "1500",
-        "version": 11
+        "reason": "Owner, 12-12: raise exposure (sizes to 5000, $50/market). Burst limit to 3x the largest size, the code default, so one full 5000-contract order filling is not a burst; 1500 would trip on any single fill above 1500. Set before sizes (next version).",
+        "value": "15000",
+        "version": 19
       },
       "hazard_prior": {
         "actor": "operator",
@@ -77,9 +77,9 @@
       },
       "max_daily_fill_cost": {
         "actor": "operator",
-        "reason": "Owner, 12-12: $85 -> $250 with top 100 -> 200, max_books 4000 -> 8000 and max_price 6c (v15-v17), so busy days with more markets do not reach the cap and halt quoting early. The 20:18 CT plan saw the deposit (shard 0 cash $4,963, resting budget $3,970); the guard allows 0.4 x equity at plan start.",
-        "value": "250",
-        "version": 18
+        "reason": "Owner, 12-12: $250 -> $500 with sizes to 5000 and $50/market. The plan model expects ~$182/day of fill cost at these sizes (before sell-back), and sweeps cluster, so $250 would halt on ordinary busy days. Guard: 0.4 x equity at plan start (~$2,000).",
+        "value": "500",
+        "version": 22
       },
       "max_drift": {
         "actor": "operator",
@@ -89,9 +89,9 @@
       },
       "max_event_collateral": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "20",
-        "version": 11
+        "reason": "Owner, 12-12: $20 -> $75 with sizes to 5000 and the $50 per-market cap, so one ladder can hold 1.5 full-size markets; max_markets_per_series stays 5.",
+        "value": "75",
+        "version": 21
       },
       "max_market_collateral": {
         "actor": "operator",
@@ -233,9 +233,9 @@
       },
       "sizes": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "250,500,1000",
-        "version": 11
+        "reason": "Owner, 12-12: raise exposure after the deposit (cash $5,012, resting ~$490 of a $3,970 budget). 27 of 54 quotes sat at the 1000 maximum. The plan model (20:18 CT plan, per-side best size, fill_cost_weight 0.5) puts net edge at $60 -> $105/day and resting $605 -> $1,630 with these sizes and a $50 market cap (compose guard change pending); the model has run well above realized results, so the gain is relative. Each side still takes the size with the best net edge.",
+        "value": "250,500,1000,1500,2500,5000",
+        "version": 20
       },
       "sweep_block_min_count": {
         "actor": "operator",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 18
+  "version": 22
 }
