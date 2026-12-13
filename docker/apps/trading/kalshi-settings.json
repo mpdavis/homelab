@@ -95,9 +95,9 @@
       },
       "max_market_collateral": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "15",
-        "version": 11
+        "reason": "Owner, 12-12: $15 -> $50 with sizes up to 5000 (v20), now that KALSHI_GUARD_MAX_FILL is 50 (homelab #1236, deployed 20:27 CT). The plan model (20:18 CT plan, best size per side, fill_cost_weight 0.5) puts net edge at $60 -> $105/day and resting $605 -> $1,630; the model has run well above realized results. Worst single fill $15 -> $50. Event cap $75 (v21), daily fill cap $500 (v22), burst limit 15000 (v19).",
+        "value": "50",
+        "version": 23
       },
       "max_markets_per_series": {
         "actor": "operator",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 22
+  "version": 23
 }
