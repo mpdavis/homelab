@@ -59,9 +59,9 @@
       },
       "max_books": {
         "actor": "operator",
-        "reason": "Owner, 12-12: watch more markets. The 19:05 CT plan found 7,298 eligible markets and read 4,000 books (the top by reward/day), so 3,298 were never looked at. 8000 reads every eligible book with headroom. Builds go from ~7 to ~13 min at the background read share, and quotes stay up during them; the recorder (1,500/hour) shares the key.",
-        "value": 8000,
-        "version": 17
+        "reason": "Incident 12-12: kalshi-live restart loop since the 20:27 CT deploy. At max_books 8000 the start-up plan takes ~7 min (7,313 books at the full read rate), longer than the compose healthcheck allows before the first heartbeat (start_period 5m + 3 x 60s), so doco-cd restarted it as unhealthy at 20:31, 20:39 and 20:46 with no plan and no quotes. 4000 starts in ~3.5 min as before. Raise again after the healthcheck allows a longer start.",
+        "value": 4000,
+        "version": 24
       },
       "max_cash_fraction": {
         "actor": "operator",
@@ -95,9 +95,9 @@
       },
       "max_market_collateral": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "15",
-        "version": 11
+        "reason": "Owner, 12-12: $15 -> $50 with sizes up to 5000 (v20), now that KALSHI_GUARD_MAX_FILL is 50 (homelab #1236, deployed 20:27 CT). The plan model (20:18 CT plan, best size per side, fill_cost_weight 0.5) puts net edge at $60 -> $105/day and resting $605 -> $1,630; the model has run well above realized results. Worst single fill $15 -> $50. Event cap $75 (v21), daily fill cap $500 (v22), burst limit 15000 (v19).",
+        "value": "50",
+        "version": 23
       },
       "max_markets_per_series": {
         "actor": "operator",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 22
+  "version": 24
 }
