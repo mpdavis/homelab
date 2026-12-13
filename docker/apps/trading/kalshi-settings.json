@@ -35,9 +35,9 @@
       },
       "group_limit": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "1500",
-        "version": 11
+        "reason": "Owner, 12-12: raise exposure (sizes to 5000, $50/market). Burst limit to 3x the largest size, the code default, so one full 5000-contract order filling is not a burst; 1500 would trip on any single fill above 1500. Set before sizes (next version).",
+        "value": "15000",
+        "version": 19
       },
       "hazard_prior": {
         "actor": "operator",
@@ -59,9 +59,9 @@
       },
       "max_books": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": 4000,
-        "version": 11
+        "reason": "Owner, 12-12: watch more markets. The 19:05 CT plan found 7,298 eligible markets and read 4,000 books (the top by reward/day), so 3,298 were never looked at. 8000 reads every eligible book with headroom. Builds go from ~7 to ~13 min at the background read share, and quotes stay up during them; the recorder (1,500/hour) shares the key.",
+        "value": 8000,
+        "version": 17
       },
       "max_cash_fraction": {
         "actor": "operator",
@@ -77,9 +77,9 @@
       },
       "max_daily_fill_cost": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "85",
-        "version": 11
+        "reason": "Owner, 12-12: $250 -> $500 with sizes to 5000 and $50/market. The plan model expects ~$182/day of fill cost at these sizes (before sell-back), and sweeps cluster, so $250 would halt on ordinary busy days. Guard: 0.4 x equity at plan start (~$2,000).",
+        "value": "500",
+        "version": 22
       },
       "max_drift": {
         "actor": "operator",
@@ -89,9 +89,9 @@
       },
       "max_event_collateral": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "20",
-        "version": 11
+        "reason": "Owner, 12-12: $20 -> $75 with sizes to 5000 and the $50 per-market cap, so one ladder can hold 1.5 full-size markets; max_markets_per_series stays 5.",
+        "value": "75",
+        "version": 21
       },
       "max_market_collateral": {
         "actor": "operator",
@@ -107,9 +107,9 @@
       },
       "max_price": {
         "actor": "operator",
-        "reason": "Daily review 12-08: since v12 (09:49 CT 12-07) both fills above 3c were sweeps on December monthly-data ladders, KXONPOS-T112 NO 6c (-$9.46) and KXSODAARRAY-T94 NO 5c (-$6.91): YES takers bought 488 and 1,185 at 94-95c, then the price went to 99c. The replay expected 0 such fills in 21 days. Sides above 3c earned about $7.11 in that time against -$16.37. Back to 3c. fill_cost_weight stays 0.5 under watch.",
-        "value": "0.03",
-        "version": 13
+        "reason": "Owner, 12-12, after a ~$4,580 deposit (cash $432 -> $5,012): back to 6c, the replay study value (PR #99, research/idle-cash-levers-2026-12-07.md: +$1.93 to +$3.41/day, 0 added fills in 21 days). The 12-08 revert to 3c was for two fills on Carbon Arc alt-data ladders; v14 keeps all 175 of those series at 3c. Watch: fills above 3c outside Carbon Arc in the daily reviews.",
+        "value": "0.06",
+        "version": 15
       },
       "max_slide": {
         "actor": "operator",
@@ -209,9 +209,9 @@
       },
       "series_max_price": {
         "actor": "operator",
-        "reason": "Item 33 (RT research, PR #64): on KXRT, release-week sides last traded at 2-3c are swept 1.4-3.2x/day vs 0.3-0.5x at 1c. Cap KXRT bids at 1c. A tightening: no KXRT quote is above 1c now, so it guards the per-film exemptions that come next.",
-        "value": "KXRT=0.01",
-        "version": 7
+        "reason": "Owner, 12-12: max_price goes to 6c (next version) but the Carbon Arc monthly alt-data ladders stay at 3c. Both 12-08 losing fills above 3c were these ladders (KXONPOS NO 6c -$9.46, KXSODAARRAY NO 5c -$6.91; research/daily-reviews/2026-12-08.md). 159 prefixes covering the 175 series whose settlement source is Carbon Arc (GET /series 12-12, KXCCA excluded as in research/month-end-data-2026-12-02), none matching another series. New Carbon Arc series are not covered until added. KXRT=0.01 unchanged.",
+        "value": "KXRT=0.01,KXAALCC=0.03,KXAEOCC=0.03,KXAFRMCC=0.03,KXAFTERPAYCC=0.03,KXAIAPPARRAY=0.03,KXALANIPOS=0.03,KXALDICC=0.03,KXAMCFT=0.03,KXAMUSEMENTADS=0.03,KXAMZNCC=0.03,KXANFCC=0.03,KXAPPLEBEESCC=0.03,KXASOCC=0.03,KXBBYCC=0.03,KXBEERARRAY=0.03,KXBIGBOXARRAY=0.03,KXBJFT=0.03,KXBKFT=0.03,KXBPCC=0.03,KXBROADLINEADS=0.03,KXBROSFT=0.03,KXBUDLIGHTPOS=0.03,KXC4POS=0.03,KXCANESFT=0.03,KXCARTAPP=0.03,KXCASINOADS=0.03,KXCAVAFT=0.03,KXCBRLCC=0.03,KXCELEBTTSARRAY=0.03,KXCELSIUSPOS=0.03,KXCFILCC=0.03,KXCFILFT=0.03,KXCHILISCC=0.03,KXCLAUDEAPP=0.03,KXCMGCC=0.03,KXCMGFT=0.03,KXCNKFT=0.03,KXCOCACOLAPOS=0.03,KXCOFFEEARRAY=0.03,KXCOORSLIGHTPOS=0.03,KXCOSTCC=0.03,KXCOSTFT=0.03,KXCULVERSFT=0.03,KXCVXCC=0.03,KXDALCC=0.03,KXDASHAPP=0.03,KXDDSFT=0.03,KXDELIVARRAY=0.03,KXDENNCC=0.03,KXDGCC=0.03,KXDGFT=0.03,KXDISNEYAPP=0.03,KXDKNGAPP=0.03,KXDKSCC=0.03,KXDLTRCC=0.03,KXDLTRFT=0.03,KXDPZFT=0.03,KXDRPEPPERPOS=0.03,KXELECTRONICSADS=0.03,KXENERGYARRAY=0.03,KXESPNAPP=0.03,KXEXXONCC=0.03,KXFACEBOOKAPP=0.03,KXFANDUEL=0.03,KXFASTARRAY=0.03,KXFENTYTTS=0.03,KXFITNESSADS=0.03,KXFIVECC=0.03,KXFIVEFT=0.03,KXFIVEGUYSFT=0.03,KXFLCC=0.03,KXFOOTWEARADS=0.03,KXGASARRAY=0.03,KXGEMINIAPP=0.03,KXGPTAPP=0.03,KXGROKAPP=0.03,KXGRUBHUBAPP=0.03,KXHAUSTTS=0.03,KXHDCC=0.03,KXHDFT=0.03,KXHERSHEYSPOS=0.03,KXHIMSCC=0.03,KXHULUAPP=0.03,KXIHOPCC=0.03,KXINNOUTFT=0.03,KXINSTAGRAMAPP=0.03,KXKFCFT=0.03,KXKITKATPOS=0.03,KXKLARCC=0.03,KXKRCC=0.03,KXLLYCC=0.03,KXLONGHORNCC=0.03,KXLOWCC=0.03,KXLOWFT=0.03,KXLULUCC=0.03,KXLUVCC=0.03,KXLYFTAPP=0.03,KXMAXAPP=0.03,KXMCDCC=0.03,KXMCDFT=0.03,KXMFT=0.03,KXMILLERLITEPOS=0.03,KXMONSTERPOS=0.03,KXMOUNTAINDEWPOS=0.03,KXNFLXAPP=0.03,KXNICOTINEARRAY=0.03,KXNORDSTROMFT=0.03,KXOLIVEGARDENCC=0.03,KXONPOS=0.03,KXPARAMOUNTAPP=0.03,KXPEACOCKAPP=0.03,KXPEPSIPOS=0.03,KXPOPEYESFT=0.03,KXPUBLIXCC=0.03,KXRARETTS=0.03,KXREDBULLPOS=0.03,KXREESESPOS=0.03,KXREGALFT=0.03,KXREMTTS=0.03,KXRHODETTS=0.03,KXRIDEARRAY=0.03,KXROCC=0.03,KXROCKSTARPOS=0.03,KXROGUEPOS=0.03,KXSBUXCC=0.03,KXSBUXFT=0.03,KXSEPHORACC=0.03,KXSGFT=0.03,KXSHAKFT=0.03,KXSHEINCC=0.03,KXSHELCC=0.03,KXSNICKERSPOS=0.03,KXSODAARRAY=0.03,KXSPORTGOODSADS=0.03,KXSPORTSBOOKADS=0.03,KXSPRITEPOS=0.03,KXSTREAMARRAY=0.03,KXSTREAMINGADS=0.03,KXTEENARRAY=0.03,KXTEENCLOTHADS=0.03,KXTEMUCC=0.03,KXTGTCC=0.03,KXTGTFT=0.03,KXTWITTERAPP=0.03,KXTWIXPOS=0.03,KXUALCC=0.03,KXUBERAPP=0.03,KXUBEREAPP=0.03,KXULTACC=0.03,KXURBNCC=0.03,KXVELOPOS=0.03,KXVIDEOGAMESADS=0.03,KXWENCC=0.03,KXWHATSAPPAPP=0.03,KXWMTCC=0.03,KXWMTFT=0.03,KXYUMPHFT=0.03,KXYUMTBFT=0.03,KXZYNPOS=0.03",
+        "version": 14
       },
       "series_prior": {
         "actor": "operator",
@@ -233,9 +233,9 @@
       },
       "sizes": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "250,500,1000",
-        "version": 11
+        "reason": "Owner, 12-12: raise exposure after the deposit (cash $5,012, resting ~$490 of a $3,970 budget). 27 of 54 quotes sat at the 1000 maximum. The plan model (20:18 CT plan, per-side best size, fill_cost_weight 0.5) puts net edge at $60 -> $105/day and resting $605 -> $1,630 with these sizes and a $50 market cap (compose guard change pending); the model has run well above realized results, so the gain is relative. Each side still takes the size with the best net edge.",
+        "value": "250,500,1000,1500,2500,5000",
+        "version": 20
       },
       "sweep_block_min_count": {
         "actor": "operator",
@@ -287,9 +287,9 @@
       },
       "top": {
         "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": 100,
-        "version": 11
+        "reason": "Owner, 12-12: watch more markets after the deposit (cash $5,012). top 100 was not binding (19:05 CT plan: 153 candidates, 56 past edge, 49 planned), but with max_price 6c and max_books 8000 it becomes the cut. At the $15 per-market cap 200 markets can rest up to ~$3,000 of the ~$4,000 budget; the tape pool is 4x top.",
+        "value": 200,
+        "version": 16
       }
     },
     "recorder": {
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 13
+  "version": 22
 }
