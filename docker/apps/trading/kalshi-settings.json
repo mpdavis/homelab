@@ -59,9 +59,9 @@
       },
       "max_books": {
         "actor": "operator",
-        "reason": "Owner, 12-12: watch more markets. The 19:05 CT plan found 7,298 eligible markets and read 4,000 books (the top by reward/day), so 3,298 were never looked at. 8000 reads every eligible book with headroom. Builds go from ~7 to ~13 min at the background read share, and quotes stay up during them; the recorder (1,500/hour) shares the key.",
-        "value": 8000,
-        "version": 17
+        "reason": "Incident 12-12: kalshi-live restart loop since the 20:27 CT deploy. At max_books 8000 the start-up plan takes ~7 min (7,313 books at the full read rate), longer than the compose healthcheck allows before the first heartbeat (start_period 5m + 3 x 60s), so doco-cd restarted it as unhealthy at 20:31, 20:39 and 20:46 with no plan and no quotes. 4000 starts in ~3.5 min as before. Raise again after the healthcheck allows a longer start.",
+        "value": 4000,
+        "version": 24
       },
       "max_cash_fraction": {
         "actor": "operator",
@@ -391,5 +391,5 @@
       }
     }
   },
-  "version": 23
+  "version": 24
 }
