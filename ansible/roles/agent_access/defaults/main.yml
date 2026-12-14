@@ -1,0 +1,11 @@
+---
+# Hob's private half is in Bitwarden ("Hob - SSH Private Key") and reaches Hob
+# through docker/infra/hob/.doco-cd.yml. The devbox's never leaves the devbox:
+# roles/devbox generates it, so a rebuilt devbox needs its new public key here.
+agent_access_users:
+  - name: hob
+    key: >-
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIERxyfE6X2BpdtvoqI3maO7LvSftwUprI8COrtn7UN8d hob@homelab
+  - name: devbox
+    key: >-
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBS0qovZaXPgFI+STMHZfwSRrGjkD/M7FpzRMIMecxzc devbox@homelab

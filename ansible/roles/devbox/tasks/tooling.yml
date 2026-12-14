@@ -138,11 +138,33 @@
     group: "{{ devbox_user }}"
     mode: "0700"
 
-- name: Install the agent credential environment
-  ansible.builtin.template:
-    src: env.j2
-    dest: "/home/{{ devbox_user }}/.config/devbox/env"
+# Line by line rather than templated: a template rewrites every credential on
+# every run, so a blank prompt would delete one.
+- name: Label the credential environment
+  ansible.builtin.lineinfile:
+    path: "/home/{{ devbox_user }}/.config/devbox/env"
+    regexp: "^# Managed by Ansible"
+    line: "# Managed by Ansible (roles/devbox): a re-run replaces an export only when given a new value. Mode 0600."
+    insertbefore: BOF
+    create: true
     owner: "{{ devbox_user }}"
     group: "{{ devbox_user }}"
     mode: "0600"
+
+- name: Install the agent credentials
+  ansible.builtin.lineinfile:
+    path: "/home/{{ devbox_user }}/.config/devbox/env"
+    regexp: "^export {{ item.name }}="
+    line: "export {{ item.name }}={{ item.value | quote }}"
+    owner: "{{ devbox_user }}"
+    group: "{{ devbox_user }}"
+    mode: "0600"
+  loop:
+    - name: CLAUDE_CODE_OAUTH_TOKEN
+      value: "{{ devbox_claude_oauth_token }}"
+    - name: GRAFANA_SERVICE_ACCOUNT_TOKEN
+      value: "{{ devbox_grafana_token }}"
+    - name: PROXMOX_TOKEN
+      value: "{{ devbox_proxmox_token }}"
+  when: item.value | length > 0
   no_log: true

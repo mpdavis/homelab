@@ -1,0 +1,46 @@
+---
+# Read-only host access for agents: Hob (docs/sre-agent.md) and the devbox
+# (docs/devbox.md). Each gets its own account, so sshd's log and a revocation
+# name one of them, and each key can run agent-action and nothing else: no
+# shell, no forwarding, no PTY.
+
+# docker is root-equivalent for anyone who can run arbitrary docker commands;
+# these accounts reach it only through agent-action's verbs. systemd-journal
+# lets journalctl read system units without sudo.
+- name: Create the agent users
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    system: true
+    shell: /bin/sh
+    password: "!"
+    groups: [docker, systemd-journal]
+    append: false
+    create_home: true
+  loop: "{{ agent_access_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Install agent-action
+  ansible.builtin.template:
+    src: agent-action.sh.j2
+    dest: /usr/local/bin/agent-action
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Authorize each agent's key for agent-action only
+  ansible.posix.authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.key }}"
+    key_options: 'restrict,command="/usr/local/bin/agent-action"'
+    exclusive: true
+  loop: "{{ agent_access_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+# Its name while it served only Hob. The task above has already repointed every
+# key, so nothing runs it.
+- name: Remove hob-action
+  ansible.builtin.file:
+    path: /usr/local/bin/hob-action
+    state: absent

@@ -16,6 +16,11 @@
 - name: Install development tooling
   ansible.builtin.import_tasks: tooling.yml
 
+# After tooling: it registers an MCP server with the claude that tooling.yml
+# installs.
+- name: Configure access to the homelab
+  ansible.builtin.import_tasks: homelab.yml
+
 - name: Clone repositories
   ansible.builtin.import_tasks: repos.yml
 
