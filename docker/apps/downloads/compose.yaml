@@ -295,17 +295,20 @@ services:
       - proxy
 
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:8.8.1
+    image: ghcr.io/recyclarr/recyclarr:9.0.0
     restart: unless-stopped
     user: "1000:1000"
     environment:
       TZ: America/Chicago
-      CRON_SCHEDULE: "0 */6 * * *"
+      # v9 runs a server that refuses to start without one. Nothing outside the
+      # container calls its API; the port stays unpublished.
+      RECYCLARR_API_KEY: ${RECYCLARR_API_KEY:?resolved by doco-cd from external_secrets}
       SONARR_API_KEY: ${SONARR_API_KEY:?resolved by doco-cd from external_secrets}
       RADARR_API_KEY: ${RADARR_API_KEY:?resolved by doco-cd from external_secrets}
     volumes:
       - recyclarr-config:/config
       - ./recyclarr.yml:/config/recyclarr.yml:ro
+      - ./recyclarr-settings.yml:/config/settings.yml:ro
     networks:
       - proxy
 

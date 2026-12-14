@@ -86,8 +86,8 @@ its stacks reference.
   app's `reverse_proxy`. An unauthenticated health path goes before the import,
   so Gatus can check the app itself (see `prowlarr` in `Caddyfile.tailnet`).
 - **Scheduled jobs** use the image's own scheduler if it has one (recyclarr's
-  `CRON_SCHEDULE`), else a service looping `run; sleep` — sleeping after each
-  run means runs can never overlap.
+  `server.schedule.cron` in `recyclarr-settings.yml`), else a service looping
+  `run; sleep` — sleeping after each run means runs can never overlap.
 - **The GPU** is requested through CDI: a `deploy.resources.reservations.devices`
   entry with `driver: cdi` and `device_ids: [nvidia.com/gpu=all]`. Only the
   compose host has one.

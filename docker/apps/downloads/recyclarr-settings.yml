@@ -1,0 +1,5 @@
+server:
+  schedule:
+    cron: "0 */6 * * *"
+  logging:
+    format: json
