@@ -76,6 +76,16 @@
         ".github/workflows/lint-ansible.yml"
       ],
       "allowedVersions": "<3.15"
+    },
+    {
+      "description": "WHY: authentik supports PostgreSQL 14-18 only (its docs say so, and its CI migration tests run on 14 and 18), and postgres 19 also won't start on this volume — the 18+ images moved PGDATA to /var/lib/postgresql/<major>/docker and exit when they find a cluster at the old path. A 17 → 18 move is a manual dump/restore plus a volume remount, never a tag bump. WHEN TO REMOVE: once authentik's PostgreSQL settings docs list 19.",
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "matchFileNames": [
+        "docker/apps/authentik/compose.yaml"
+      ],
+      "allowedVersions": "<19"
     }
   ]
 }
