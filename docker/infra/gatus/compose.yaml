@@ -36,7 +36,6 @@ services:
       - iam.mpdavis.com:10.0.1.56
       - ntfy.mpdavis.com:10.0.1.56
       - plex.mpdavis.com:10.0.1.56
-      - seerr.mpdavis.com:10.0.1.56
       - thumbs.mpdavis.com:10.0.1.56
       - ai.mpdavis.com:10.0.1.57
       - dispatcharr.mpdavis.com:10.0.1.57
@@ -50,8 +49,6 @@ services:
       - podfetch.mpdavis.com:10.0.1.57
       - prowlarr.mpdavis.com:10.0.1.57
       - qbit.mpdavis.com:10.0.1.57
-      - radarr.mpdavis.com:10.0.1.57
-      - sonarr.mpdavis.com:10.0.1.57
       - teamarr.mpdavis.com:10.0.1.57
       - trading.mpdavis.com:10.0.1.57
       - kalshi.mpdavis.com:10.0.1.57

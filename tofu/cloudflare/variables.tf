@@ -9,7 +9,6 @@ variable "records" {
   type        = map(string)
   default = {
     thumbs         = "public"
-    seerr          = "public"
     audiobookshelf = "public"
     emby           = "public"
     plex           = "public"
@@ -25,8 +24,6 @@ variable "records" {
     qbit           = "compose_tailnet"
     mousehole      = "compose_tailnet"
     prowlarr       = "compose_tailnet"
-    sonarr         = "compose_tailnet"
-    radarr         = "compose_tailnet"
     listenarr      = "compose_tailnet"
     holyarrs       = "compose_tailnet"
     paperless      = "compose_tailnet"
