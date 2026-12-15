@@ -36,10 +36,6 @@ endpoints:
       - "[STATUS] == 200"
       - "[CERTIFICATE_EXPIRATION] > 48h"
       - '[BODY] == pat(*claimed="1"*)'
-  - name: seerr
-    group: external-open
-    url: https://seerr.mpdavis.com/
-    conditions: *open-conditions
   - name: podfetch
     group: external-open
     url: https://podfetch.mpdavis.com/
@@ -131,18 +127,6 @@ endpoints:
     client: *auth-client
     headers: *auth-headers
     conditions: *auth-conditions
-  - name: radarr
-    group: external-auth
-    url: https://radarr.mpdavis.com/
-    client: *auth-client
-    headers: *auth-headers
-    conditions: *auth-conditions
-  - name: sonarr
-    group: external-auth
-    url: https://sonarr.mpdavis.com/
-    client: *auth-client
-    headers: *auth-headers
-    conditions: *auth-conditions
   - name: teamarr
     group: external-auth
     url: https://teamarr.mpdavis.com/
@@ -165,11 +149,6 @@ endpoints:
     url: "1.1.1.1"
     dns: {query-type: A, query-name: thumbs.mpdavis.com}
     conditions: &public-dns ["[DNS_RCODE] == NOERROR", "[BODY] == 46.110.78.19"]
-  - name: dns-seerr
-    group: dns
-    url: "1.1.1.1"
-    dns: {query-type: A, query-name: seerr.mpdavis.com}
-    conditions: *public-dns
   - name: dns-audiobookshelf
     group: dns
     url: "1.1.1.1"
@@ -234,16 +213,6 @@ endpoints:
     group: dns
     url: "1.1.1.1"
     dns: {query-type: A, query-name: prowlarr.mpdavis.com}
-    conditions: *compose-tailnet-dns
-  - name: dns-sonarr
-    group: dns
-    url: "1.1.1.1"
-    dns: {query-type: A, query-name: sonarr.mpdavis.com}
-    conditions: *compose-tailnet-dns
-  - name: dns-radarr
-    group: dns
-    url: "1.1.1.1"
-    dns: {query-type: A, query-name: radarr.mpdavis.com}
     conditions: *compose-tailnet-dns
   - name: dns-listenarr
     group: dns
@@ -311,12 +280,4 @@ endpoints:
   - name: prowlarr-app
     group: internal
     url: https://prowlarr.mpdavis.com/ping
-    conditions: *internal-conditions
-  - name: radarr-app
-    group: internal
-    url: https://radarr.mpdavis.com/ping
-    conditions: *internal-conditions
-  - name: sonarr-app
-    group: internal
-    url: https://sonarr.mpdavis.com/ping
     conditions: *internal-conditions

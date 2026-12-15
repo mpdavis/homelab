@@ -64,11 +64,6 @@ plex.mpdavis.com {
 	reverse_proxy plex:32400
 }
 
-seerr.mpdavis.com {
-	import crowdsec
-	reverse_proxy seerr:5055
-}
-
 status.mpdavis.com {
 	import crowdsec
 	reverse_proxy 10.0.1.58:8081

@@ -74,22 +74,6 @@ prowlarr.mpdavis.com {
 	}
 }
 
-sonarr.mpdavis.com {
-	route {
-		reverse_proxy /ping sonarr:8989
-		import authentik
-		reverse_proxy sonarr:8989
-	}
-}
-
-radarr.mpdavis.com {
-	route {
-		reverse_proxy /ping radarr:7878
-		import authentik
-		reverse_proxy radarr:7878
-	}
-}
-
 # No forward auth: HolyArrs has its own login, and its API clients use keys they
 # could not get past Authentik with. Its live updates stream, so responses are
 # not buffered.

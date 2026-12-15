@@ -1,6 +1,6 @@
 // cross-seed v6 options: https://www.cross-seed.org/docs/basics/options
 // The docs warn against dropping options, so every one is listed.
-const { PROWLARR_API_KEY, SONARR_API_KEY, RADARR_API_KEY } = process.env;
+const { PROWLARR_API_KEY } = process.env;
 
 // Prowlarr indexer IDs (1 TorrentLeech, 2 MyAnonamouse, 3 DigitalCore). A
 // tracker added to Prowlarr is only searched once its ID is listed here.
@@ -13,8 +13,8 @@ module.exports = {
 	torznab: indexers.map(
 		(id) => `http://prowlarr:9696/${id}/api?apikey=${PROWLARR_API_KEY}`,
 	),
-	sonarr: [`http://sonarr:8989/?apikey=${SONARR_API_KEY}`],
-	radarr: [`http://radarr:7878/?apikey=${RADARR_API_KEY}`],
+	sonarr: [],
+	radarr: [],
 	host: "0.0.0.0",
 	port: 2468,
 	notificationWebhookUrls: [],

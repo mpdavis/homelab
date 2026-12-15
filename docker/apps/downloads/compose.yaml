@@ -3,8 +3,8 @@ name: downloads
 services:
   # qbittorrent and mousehole live in gluetun's network namespace, so their
   # traffic can only leave through the VPN. They have no network identity of
-  # their own: the aliases are how the *arrs and Caddy still reach them by the
-  # names already stored in the apps' databases.
+  # their own: the aliases are how the other apps and Caddy still reach them by
+  # the names already stored in the apps' databases.
   gluetun:
     image: qmcgaw/gluetun:v3.41.3
     restart: unless-stopped
@@ -26,7 +26,7 @@ services:
       PORT_FORWARD_ONLY: "on"
       VPN_PORT_FORWARDING_UP_COMMAND: /bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":{{PORT}},\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
       VPN_PORT_FORWARDING_DOWN_COMMAND: /bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":0}" http://127.0.0.1:8080/api/v2/app/setPreferences'
-      # The ports the *arrs and Caddy reach through the aliases.
+      # The ports the other apps and Caddy reach through the aliases.
       FIREWALL_INPUT_PORTS: "8080,5010"
       DOT: "off"
       DNS_ADDRESS: 1.1.1.1
@@ -135,6 +135,8 @@ services:
       retries: 3
       start_period: 60s
 
+  # Still here because HolyArrs cannot read TorrentLeech or DigitalCore itself:
+  # its Sources, and cross-seed's, are Prowlarr's Torznab feeds.
   prowlarr:
     image: linuxserver/prowlarr:2.4.0.5397-ls149
     restart: unless-stopped
@@ -156,50 +158,6 @@ services:
     networks:
       - proxy
 
-  sonarr:
-    image: linuxserver/sonarr:4.0.17.2952-ls313
-    restart: unless-stopped
-    environment:
-      PUID: "1000"
-      PGID: "1000"
-      TZ: America/Chicago
-      SONARR__AUTH__METHOD: External
-    volumes:
-      - sonarr-config:/config
-      - media:/media
-    healthcheck:
-      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:8989/ping"]
-      interval: 60s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
-    networks:
-      - proxy
-
-  radarr:
-    image: linuxserver/radarr:6.2.1.10461-ls305
-    restart: unless-stopped
-    environment:
-      PUID: "1000"
-      PGID: "1000"
-      TZ: America/Chicago
-      RADARR__AUTH__METHOD: External
-    volumes:
-      - radarr-config:/config
-      - media:/media
-    healthcheck:
-      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost:7878/ping"]
-      interval: 60s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
-    networks:
-      - proxy
-
-  # One app in place of prowlarr, sonarr, radarr and seerr, being evaluated
-  # alongside them: it only reads the old apps over their APIs, and its imported
-  # downloaders arrive paused, so nothing here competes for the same releases
-  # until the switch is made.
   holyarrs:
     image: holyarrs/holyarrs:1.4.0
     restart: unless-stopped
@@ -221,8 +179,8 @@ services:
       # Upstream requires the config directory on local disk: it holds SQLite
       # and the vault master key.
       - holyarrs-config:/config
-      # At the path qbittorrent and the *arrs already report, so imports
-      # hardlink instead of copying and no path mapping rule is needed.
+      # At the path qbittorrent reports, so imports hardlink instead of copying
+      # and no path mapping rule is needed.
       - media:/media
     networks:
       - proxy
@@ -242,8 +200,6 @@ services:
       # as uid 1000; node's home is.
       CONFIG_DIR: /home/node
       PROWLARR_API_KEY: ${PROWLARR_API_KEY:?resolved by doco-cd from external_secrets}
-      SONARR_API_KEY: ${SONARR_API_KEY:?resolved by doco-cd from external_secrets}
-      RADARR_API_KEY: ${RADARR_API_KEY:?resolved by doco-cd from external_secrets}
     volumes:
       - cross-seed-data:/home/node
       - ./cross-seed.js:/home/node/config.js:ro
@@ -262,53 +218,6 @@ services:
     networks:
       - proxy
 
-  unpackerr:
-    image: ghcr.io/unpackerr/unpackerr:v0.16.1
-    restart: unless-stopped
-    # The uid that owns the media share, so extracted files land with the
-    # ownership qbittorrent and the *arrs expect.
-    user: "1000:1000"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-    environment:
-      TZ: America/Chicago
-      UN_LOG_FILE: ""
-      UN_INTERVAL: 2m
-      UN_SONARR_0_URL: http://sonarr:8989
-      UN_SONARR_0_API_KEY: ${SONARR_API_KEY:?resolved by doco-cd from external_secrets}
-      # Where qbittorrent drops completed downloads, not the whole library.
-      UN_SONARR_0_PATHS_0: /media/downloads
-      UN_RADARR_0_URL: http://radarr:7878
-      UN_RADARR_0_API_KEY: ${RADARR_API_KEY:?resolved by doco-cd from external_secrets}
-      UN_RADARR_0_PATHS_0: /media/downloads
-    volumes:
-      - unpackerr-config:/config
-      # Mounted at the same path the *arrs report, or the paths they hand over
-      # would not exist here.
-      - media:/media
-    networks:
-      - proxy
-
-  recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:8.8.1
-    restart: unless-stopped
-    user: "1000:1000"
-    environment:
-      TZ: America/Chicago
-      CRON_SCHEDULE: "0 */6 * * *"
-      SONARR_API_KEY: ${SONARR_API_KEY:?resolved by doco-cd from external_secrets}
-      RADARR_API_KEY: ${RADARR_API_KEY:?resolved by doco-cd from external_secrets}
-    volumes:
-      - recyclarr-config:/config
-      - ./recyclarr.yml:/config/recyclarr.yml:ro
-    networks:
-      - proxy
-
   listenarr:
     # Only canary prereleases are published so far.
     image: ghcr.io/listenarrs/listenarr:canary-1.1.0
@@ -323,27 +232,6 @@ services:
     volumes:
       - listenarr-config:/app/config
       - media:/media
-    networks:
-      - proxy
-
-  seerr:
-    image: ghcr.io/seerr-team/seerr:v3.5.2
-    restart: unless-stopped
-    environment:
-      TZ: America/Chicago
-    volumes:
-      - seerr-config:/app/config
-    # Its Emby server setting is the public hostname; http://emby:8096 would
-    # also do. Pinning the hostname to the public Caddy avoids depending on NAT
-    # hairpin through the router.
-    extra_hosts:
-      - emby.mpdavis.com:10.0.1.56
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://localhost:5055/api/v1/settings/public').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
-      interval: 60s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
     networks:
       - proxy
 
@@ -366,18 +254,13 @@ volumes:
   qbittorrent-config:
   mousehole-data:
   prowlarr-config:
-  sonarr-config:
-  radarr-config:
   holyarrs-config:
   # Its database, torrent cache and logs.
   cross-seed-data:
-  unpackerr-config:
-  recyclarr-config:
   listenarr-config:
-  seerr-config:
   # SQLite database and app config.
   podfetch-db:
-  # The library and the downloads directory the *arrs import from. The NAS
+  # The library and the downloads directory HolyArrs imports from. The NAS
   # offers NFSv3 only.
   media:
     driver: local

@@ -7,22 +7,10 @@
         icon: plex.png
         href: https://plex.mpdavis.com
         description: Media server
-    - Sonarr:
-        icon: sonarr.png
-        href: https://sonarr.mpdavis.com
-        description: TV series management
-    - Radarr:
-        icon: radarr.png
-        href: https://radarr.mpdavis.com
-        description: Movie management
     - HolyArrs:
         icon: mdi-shimmer
         href: https://holyarrs.mpdavis.com
-        description: Movies, shows & music in one app (evaluating)
-    - Seerr:
-        icon: overseerr.png
-        href: https://seerr.mpdavis.com
-        description: Media requests
+        description: Movies & shows, requests
     - qBittorrent:
         icon: qbittorrent.png
         href: https://qbit.mpdavis.com
