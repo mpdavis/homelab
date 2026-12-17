@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 696" width="960" height="696" role="img" aria-labelledby="title desc">
+  <title id="title">Homelab architecture</title>
+  <desc id="desc">Two Proxmox nodes. pve2 runs the apps VM, which holds the GPU and nearly every service behind a public and a tailnet Caddy. pve1 runs the infra VM (Gatus, ntfy, Hob, a tailnet Caddy), the Tailscale subnet router and devbox. doco-cd on each VM polls GitHub main and fetches secrets from Bitwarden. Media lives on a Unifi NAS over NFS. Metrics and logs go to Grafana Cloud, whose alerts reach the phone through ntfy.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .node { fill: #f6f8fa; stroke: #d0d7de; }
+    .vm { fill: #ffffff; stroke: #8c959f; }
+    .card { fill: #ffffff; stroke: #d0d7de; }
+    .ext { fill: #ffffff; stroke: #8c959f; stroke-dasharray: 5 3; }
+    .h { font-size: 15px; font-weight: 600; }
+    .t { font-size: 13px; font-weight: 600; }
+    .b { font-size: 12px; }
+    .m { font-size: 11px; fill: #59636e; }
+    .edge { stroke: #59636e; stroke-width: 1.5; fill: none; }
+    .head { fill: #59636e; }
+    .pub { stroke: #bc4c00; }
+    .pub-fill { fill: #bc4c00; }
+    .tail { stroke: #0969da; }
+    .tail-fill { fill: #0969da; }
+    .gpu { stroke: #8250df; }
+    .gpu-fill { fill: #8250df; }
+    .gpu-bg { fill: #fbefff; stroke: #8250df; }
+    .accent { stroke-width: 1.5; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .node { fill: #151b23; stroke: #3d444d; }
+      .vm { fill: #0d1117; stroke: #656c76; }
+      .card { fill: #0d1117; stroke: #3d444d; }
+      .ext { fill: #0d1117; stroke: #656c76; }
+      .m { fill: #9198a1; }
+      .edge { stroke: #9198a1; }
+      .head { fill: #9198a1; }
+      .pub { stroke: #f0883e; }
+      .pub-fill { fill: #f0883e; }
+      .tail { stroke: #4493f8; }
+      .tail-fill { fill: #4493f8; }
+      .gpu { stroke: #ab7df8; }
+      .gpu-fill { fill: #ab7df8; }
+      .gpu-bg { fill: #2a1f45; stroke: #ab7df8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="head"/>
+    </marker>
+    <marker id="arrow-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" class="head"/>
+    </marker>
+    <marker id="arrow-pub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="pub-fill"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="tail-fill"/>
+    </marker>
+  </defs>
+
+  <!-- Outside the hosts: top row -->
+  <rect class="ext" x="20" y="16" width="200" height="52" rx="8"/>
+  <text class="t" x="36" y="37">Tailnet devices</text>
+  <text class="m" x="36" y="54">phone, laptop, off the LAN</text>
+
+  <rect class="ext" x="260" y="16" width="200" height="52" rx="8"/>
+  <text class="t" x="276" y="37">GitHub · main</text>
+  <text class="m" x="276" y="54">Renovate PRs, CI checks</text>
+
+  <rect class="ext" x="480" y="16" width="200" height="52" rx="8"/>
+  <text class="t" x="496" y="37">Bitwarden</text>
+  <text class="m" x="496" y="54">Secrets Manager</text>
+
+  <rect class="ext" x="740" y="16" width="200" height="52" rx="8"/>
+  <text class="t" x="756" y="37">Internet</text>
+  <text class="m" x="756" y="54">router forwards :443</text>
+
+  <!-- Deploy bus: both hosts pull from GitHub and Bitwarden -->
+  <path class="edge" d="M360,68 V96 M580,68 V96 M170,96 H640"/>
+  <path class="edge" d="M170,96 V122" marker-end="url(#arrow)"/>
+  <path class="edge" d="M640,96 V122" marker-end="url(#arrow)"/>
+  <text class="m" x="182" y="113">doco-cd polls main every minute, fetches secrets at deploy</text>
+
+  <!-- pve1 -->
+  <rect class="node" x="20" y="124" width="300" height="446" rx="12"/>
+  <text class="h" x="304" y="148" text-anchor="end">pve1 <tspan class="m">· Proxmox node</tspan></text>
+
+  <rect class="card tail accent" x="36" y="164" width="130" height="48" rx="6"/>
+  <text class="t" x="48" y="184">Tailscale</text>
+  <text class="m" x="48" y="201">subnet router</text>
+  <rect class="card" x="174" y="164" width="130" height="48" rx="6"/>
+  <text class="t" x="186" y="184">devbox</text>
+  <text class="m" x="186" y="201">development host</text>
+
+  <rect class="vm" x="36" y="228" width="268" height="326" rx="10"/>
+  <text class="h" x="52" y="252">infra <tspan class="m">· stays up when apps is down</tspan></text>
+
+  <rect class="card tail accent" x="52" y="266" width="236" height="48" rx="6"/>
+  <text class="t" x="64" y="286">Caddy · tailnet</text>
+  <text class="m" x="64" y="303">ingress for LAN hosts</text>
+  <rect class="card" x="52" y="322" width="236" height="48" rx="6"/>
+  <text class="t" x="64" y="342">Gatus</text>
+  <text class="m" x="64" y="359">probes every service each minute</text>
+  <rect class="card" x="52" y="378" width="236" height="48" rx="6"/>
+  <text class="t" x="64" y="398">Hob</text>
+  <text class="m" x="64" y="415">SRE agent, investigates alerts</text>
+  <rect class="card" x="52" y="434" width="236" height="48" rx="6"/>
+  <text class="t" x="64" y="454">doco-cd + agents</text>
+  <text class="m" x="64" y="471">Alloy, node-exporter, cAdvisor</text>
+  <rect class="card" x="52" y="490" width="236" height="48" rx="6"/>
+  <text class="t" x="64" y="510">ntfy</text>
+  <text class="m" x="64" y="527">push notifications</text>
+
+  <!-- pve2 -->
+  <rect class="node" x="340" y="124" width="600" height="446" rx="12"/>
+  <text class="h" x="356" y="148">pve2 <tspan class="m">· Proxmox node</tspan></text>
+  <rect class="gpu-bg" x="516" y="134" width="180" height="22" rx="11"/>
+  <text class="b gpu-fill" x="606" y="149" text-anchor="middle">RTX 3050 · passed through</text>
+
+  <rect class="vm" x="356" y="164" width="568" height="390" rx="10"/>
+  <text class="h" x="372" y="188">apps <tspan class="m">· the compose host</tspan></text>
+
+  <rect class="card" x="372" y="202" width="172" height="48" rx="6"/>
+  <text class="t" x="384" y="222">Authentik</text>
+  <text class="m" x="384" y="239">SSO: forward auth, OIDC</text>
+  <rect class="card tail accent" x="554" y="202" width="172" height="48" rx="6"/>
+  <text class="t" x="566" y="222">Caddy · tailnet</text>
+  <text class="m" x="566" y="239">tailnet-only sites</text>
+  <rect class="card pub accent" x="736" y="202" width="172" height="48" rx="6"/>
+  <text class="t" x="748" y="222">Caddy · public</text>
+  <text class="m" x="748" y="239">behind CrowdSec</text>
+
+  <rect class="card" x="372" y="266" width="172" height="72" rx="6"/>
+  <text class="t" x="384" y="286">Media</text>
+  <rect class="gpu-bg" x="500" y="274" width="34" height="16" rx="8"/>
+  <text class="m gpu-fill" x="517" y="286" text-anchor="middle">GPU</text>
+  <text class="b" x="384" y="306">Emby, Plex,</text>
+  <text class="b" x="384" y="323">Audiobookshelf</text>
+
+  <rect class="card" x="554" y="266" width="172" height="72" rx="6"/>
+  <text class="t" x="566" y="286">AI</text>
+  <rect class="gpu-bg" x="682" y="274" width="34" height="16" rx="8"/>
+  <text class="m gpu-fill" x="699" y="286" text-anchor="middle">GPU</text>
+  <text class="b" x="566" y="306">Ollama,</text>
+  <text class="b" x="566" y="323">Open WebUI</text>
+
+  <rect class="card" x="736" y="266" width="172" height="72" rx="6"/>
+  <text class="t" x="748" y="286">Live TV</text>
+  <text class="b" x="748" y="306">Dispatcharr, Teamarr,</text>
+  <text class="b" x="748" y="323">ECM</text>
+
+  <rect class="card" x="372" y="350" width="536" height="56" rx="6"/>
+  <text class="t" x="384" y="370">Downloads</text>
+  <text class="b" x="384" y="390">HolyArrs, Prowlarr, qBittorrent behind Gluetun, cross-seed, Listenarr, PodFetch</text>
+
+  <rect class="card" x="372" y="418" width="172" height="56" rx="6"/>
+  <text class="t" x="384" y="438">Documents</text>
+  <text class="b" x="384" y="458">Paperless-ngx</text>
+  <rect class="card" x="554" y="418" width="172" height="56" rx="6"/>
+  <text class="t" x="566" y="438">My own apps</text>
+  <text class="b" x="566" y="458">Gridiron, trading</text>
+  <rect class="card" x="736" y="418" width="172" height="56" rx="6"/>
+  <text class="t" x="748" y="438">Dashboard</text>
+  <text class="b" x="748" y="458">Homepage</text>
+
+  <rect class="card" x="372" y="490" width="172" height="48" rx="6"/>
+  <text class="t" x="384" y="510">doco-cd</text>
+  <text class="m" x="384" y="527">deploys this host</text>
+  <rect class="card" x="554" y="490" width="354" height="48" rx="6"/>
+  <text class="t" x="566" y="510">Alloy · node-exporter · cAdvisor</text>
+  <text class="m" x="566" y="527">ship metrics and logs</text>
+
+  <!-- Ingress arrows cross the frames, so they are drawn over them -->
+  <path class="edge tail" d="M100,68 V162" marker-end="url(#arrow-tail)"/>
+  <text class="m" x="108" y="100">WireGuard</text>
+
+  <path class="edge pub" d="M822,68 V200" marker-end="url(#arrow-pub)"/>
+  <text class="m" x="830" y="100">HTTPS</text>
+
+  <!-- Outside the hosts: bottom row -->
+  <rect class="ext" x="20" y="600" width="180" height="52" rx="8"/>
+  <text class="t" x="36" y="621">Grafana Cloud</text>
+  <text class="m" x="36" y="638">metrics, logs, alert rules</text>
+
+  <rect class="ext" x="220" y="600" width="100" height="52" rx="8"/>
+  <text class="t" x="236" y="621">Phone</text>
+  <text class="m" x="236" y="638">ntfy app</text>
+
+  <rect class="ext" x="356" y="600" width="240" height="52" rx="8"/>
+  <text class="t" x="372" y="621">Unifi NAS</text>
+  <text class="m" x="372" y="638">media and bulk data</text>
+
+  <path class="edge" d="M60,554 V598" marker-end="url(#arrow)"/>
+  <path class="edge" d="M730,538 V676 H110 V654" marker-end="url(#arrow)"/>
+  <text class="m" x="420" y="670">metrics + logs</text>
+  <path class="edge" d="M150,600 V540" marker-end="url(#arrow)"/>
+  <text class="m" x="156" y="588">alerts</text>
+  <path class="edge" d="M270,538 V598" marker-end="url(#arrow)"/>
+  <text class="m" x="276" y="588">push</text>
+  <path class="edge" d="M476,556 V598" marker-end="url(#arrow)" marker-start="url(#arrow-back)"/>
+  <text class="m" x="484" y="582">NFS</text>
+</svg>

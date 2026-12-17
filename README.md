@@ -8,16 +8,7 @@ Service health is public at [status.mpdavis.com](https://status.mpdavis.com).
 
 ## What Runs Here
 
-| Area | Services |
-| --- | --- |
-| Media | Emby (GPU transcoding), Audiobookshelf |
-| Downloads | HolyArrs, Prowlarr, qBittorrent behind Gluetun, cross-seed, Listenarr, PodFetch |
-| Live TV | Dispatcharr, Teamarr, ECM |
-| AI | Ollama (GPU) with Open WebUI |
-| Documents | Paperless-ngx |
-| My own apps | Gridiron |
-| Platform | Caddy, CrowdSec, Authentik, Homepage |
-| Monitoring | Gatus, ntfy, Grafana Alloy, node-exporter, cAdvisor |
+![Architecture: the two Proxmox nodes, the services on each, and how traffic, deploys, storage and alerts flow between them](docs/architecture.svg)
 
 ## How It Fits Together
 
