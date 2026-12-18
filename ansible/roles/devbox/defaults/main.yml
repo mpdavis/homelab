@@ -73,7 +73,7 @@ devbox_opencode_version: "1.19.6"
 devbox_gh_version: "v2.108.0"
 
 # renovate: datasource=github-releases depName=grafana/mcp-grafana
-devbox_mcp_grafana_version: "v2.7.0"
+devbox_mcp_grafana_version: "v2.10.0"
 
 # Reach into the rest of the homelab that stops short of its secrets; see
 # docs/devbox.md#homelab-access.
