@@ -169,7 +169,7 @@ services:
   # live.sqlite, then exits. It never trades and gets no Kalshi key.
   kalshi-digest:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.189
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.191
     # doco-cd's scheduler starts it; a scheduled job must not have a restart policy.
     restart: "no"
     init: true
