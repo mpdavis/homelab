@@ -8,3 +8,5 @@ external_secrets:
   # control plane's kill switch can cancel them). KALSHI_PRIVATE_KEY is the PEM itself.
   KALSHI_API_KEY_ID: ae1f3a89-ffe7-4e63-a440-b50601527a4f
   KALSHI_PRIVATE_KEY: 6702cd73-0c40-4c84-824f-b50601527aad
+  # Resend, sending-only, for kalshi-digest as digest@trader.mpdavis.com.
+  RESEND_API_KEY: c9efa94a-dd2c-4d12-b8ad-b525011d9987

@@ -165,6 +165,40 @@ services:
       retries: 3
       start_period: 5m
 
+  # Emails the last 24 hours (status, P&L, fills, what rests) from kalshi-ui's API and
+  # live.sqlite, then exits. It never trades and gets no Kalshi key.
+  kalshi-digest:
+    <<: *hardening
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.191
+    # doco-cd's scheduler starts it; a scheduled job must not have a restart policy.
+    restart: "no"
+    init: true
+    command:
+      - digest
+      - --ui-url=http://kalshi-ui:8080
+      - --data-dir=/data
+    labels:
+      cd.doco.job.enabled: "true"
+      # 06:30 ET in doco-cd's TZ (America/Chicago), after Kalshi's credit run around 06:00 ET.
+      cd.doco.job.schedule: "30 5 * * *"
+      # With a timeout, doco-cd waits for the exit, so a failed send counts as a failed run
+      # (doco_cd_scheduled_run_errors_total) instead of a successful start.
+      cd.doco.job.timeout: "10m"
+    environment:
+      TZ: America/Chicago
+      RESEND_API_KEY: ${RESEND_API_KEY:?resolved by doco-cd from external_secrets}
+      DIGEST_FROM: digest@trader.mpdavis.com
+      DIGEST_TO: michael@mpdavis.com
+      DIGEST_LINK: https://kalshi.mpdavis.com
+    # Read-write although it only reads (SQLite mode=ro): live.sqlite is WAL, and a read-only
+    # mount can't open it once kalshi-live has closed it and its -shm file is gone.
+    volumes:
+      - kalshi:/data
+    tmpfs:
+      - /tmp:size=16m
+    cpus: 0.25
+    mem_limit: 256m
+
   # Control plane at kalshi.mpdavis.com (tailnet-only, no forward auth). Reads
   # the other services' databases. It mounts the volume read-write for its two writes:
   # the kill switch writes /data/live.sqlite.halted and cancels resting bot orders, and
