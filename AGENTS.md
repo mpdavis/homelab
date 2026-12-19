@@ -45,6 +45,15 @@ are built from `docker/images/` instead — see `docker/images/CLAUDE.md`.
 
 The `add-service` skill walks through everything a new service needs.
 
+## Branches
+
+Start every branch from `origin/main`, not the local `main`. Worktrees are cut from the
+primary checkout's `main`, which is not pulled and is often days behind, while Renovate
+merges several times a day. Run `git fetch origin && git rebase origin/main` before the
+first commit and again before pushing or opening a PR, so a PR never opens with conflicts.
+After rebasing, check that docs describing the repo (README, diagrams) still match what
+landed upstream.
+
 ## Comments
 
 Write a comment only when the code cannot explain itself: a non-obvious constraint, a
