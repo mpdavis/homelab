@@ -159,7 +159,7 @@ services:
       - proxy
 
   holyarrs:
-    image: holyarrs/holyarrs:1.4.8
+    image: holyarrs/holyarrs:1.4.9
     restart: unless-stopped
     # No `user:` — the image drops to PUID/PGID itself.
     environment:
