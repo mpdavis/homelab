@@ -133,12 +133,6 @@ endpoints:
     client: *auth-client
     headers: *auth-headers
     conditions: *auth-conditions
-  - name: gridiron
-    group: external-auth
-    url: https://gridiron.mpdavis.com/
-    client: *auth-client
-    headers: *auth-headers
-    conditions: *auth-conditions
   # --- public DNS for records OpenTofu owns (tofu/cloudflare).
   # Every probe above resolves through extra_hosts, so none of them can
   # see a record that is missing or wrong — three services ran without
@@ -178,11 +172,6 @@ endpoints:
     group: dns
     url: "1.1.1.1"
     dns: {query-type: A, query-name: podfetch.mpdavis.com}
-    conditions: *compose-tailnet-dns
-  - name: dns-gridiron
-    group: dns
-    url: "1.1.1.1"
-    dns: {query-type: A, query-name: gridiron.mpdavis.com}
     conditions: *compose-tailnet-dns
   - name: dns-dispatcharr
     group: dns

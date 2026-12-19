@@ -16,13 +16,6 @@ podfetch.mpdavis.com {
 	reverse_proxy podfetch:8000
 }
 
-gridiron.mpdavis.com {
-	route {
-		import authentik
-		reverse_proxy gridiron:8080
-	}
-}
-
 # The version API is unauthenticated; served ahead of auth for Gatus, like
 # /ping on prowlarr below.
 dispatcharr.mpdavis.com {

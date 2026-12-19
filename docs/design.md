@@ -86,9 +86,8 @@ project; services are grouped by what they do (`media`, `downloads`, `iptv`,
 
 - **Databases and app config** live in named volumes on the VM's local disk.
   Embedded single-writer engines (SQLite, DuckDB) belong here rather than on
-  NFS, and the choice shapes the service: gridiron's DuckDB takes one writer, so
-  its ingest runs as a thread inside the web process and the service must never
-  run as two containers.
+  NFS, and the choice shapes the service: one writer means ingest belongs inside
+  the serving process, and the service must never run as two containers.
 - **Media and bulk data** are NFS volumes (`driver_opts`, `nfsvers=3`) straight
   from the NAS, mounted with `nocopy` — Docker otherwise seeds an empty volume
   from the image and chowns it, which the NAS refuses.
@@ -267,3 +266,4 @@ what to move to NFS first.
 | 2026-10-29 | Outbound email through a Postfix relay on the infra host, upstream Resend, sending as `notify.mpdavis.com` | Gmail on the custom domain means the root's SPF/DMARC belong to Google, so a subdomain gets its own records. Services point at the relay, not the provider, so swapping provider is one stack and one DNS map |
 | 2026-09-30 | doco-cd deploys itself (self-update) | A Renovate bump used to wait for a playbook run, and hosts drifted behind the pinned version. doco-cd now hands over to a new container only once it is healthy |
 | 2026-09-30 | One doco-cd per host, not one instance using Docker contexts | A remote context cannot bind-mount files from doco-cd's clone, and most stacks mount their config that way. Inlining them as compose `configs` costs more than a second self-updating instance does |
+| 2026-12-19 | Retired gridiron | Removed from the homelab: stack, Caddy site, Gatus checks, DNS record and homepage tile. Its source repo and `ghcr.io/mpdavis/gridiron` are untouched, and the `gridiron_data` volume stays on the compose host until it is archived or deleted by hand |
