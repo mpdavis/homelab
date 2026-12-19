@@ -17,7 +17,6 @@ variable "records" {
     iam            = "public"
     home           = "compose_tailnet"
     podfetch       = "compose_tailnet"
-    gridiron       = "compose_tailnet"
     dispatcharr    = "compose_tailnet"
     teamarr        = "compose_tailnet"
     ecm            = "compose_tailnet"
