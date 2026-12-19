@@ -190,8 +190,10 @@ services:
       DIGEST_FROM: digest@trader.mpdavis.com
       DIGEST_TO: michael@mpdavis.com
       DIGEST_LINK: https://kalshi.mpdavis.com
+    # Read-write although it only reads (SQLite mode=ro): live.sqlite is WAL, and a read-only
+    # mount can't open it once kalshi-live has closed it and its -shm file is gone.
     volumes:
-      - kalshi:/data:ro
+      - kalshi:/data
     tmpfs:
       - /tmp:size=16m
     cpus: 0.25
