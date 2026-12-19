@@ -165,6 +165,44 @@ services:
       retries: 3
       start_period: 5m
 
+  # Emails the last 24 hours (status, P&L, fills, what rests) from kalshi-ui's API and
+  # live.sqlite, once a day at 06:30 ET, after Kalshi's credit run around 06:00. It never
+  # trades and gets no Kalshi key. Preview without sending:
+  #   docker compose -p trading run --rm kalshi-digest -c 'kalshi-trader digest --dry-run ...'
+  kalshi-digest:
+    <<: *hardening
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.189
+    restart: unless-stopped
+    init: true
+    entrypoint: ["/bin/sh"]
+    # Sleeps to the next 06:30 ET before each run, so a restart never sends twice.
+    # The || keeps one failed send (Resend down, kalshi-ui unreachable) from
+    # restarting the loop; the reason is in the logs.
+    command:
+      - -c
+      - |
+        while true; do
+          python -c 'import datetime as d, time, zoneinfo
+        n = d.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
+        t = n.replace(hour=6, minute=30, second=0, microsecond=0)
+        t += d.timedelta(days=t <= n)
+        time.sleep(t.timestamp() - time.time())'
+          kalshi-trader digest --ui-url=http://kalshi-ui:8080 --data-dir=/data \
+            || echo "kalshi-digest: digest failed with exit $$?"
+        done
+    environment:
+      TZ: America/Chicago
+      RESEND_API_KEY: ${RESEND_API_KEY:?resolved by doco-cd from external_secrets}
+      DIGEST_FROM: digest@trader.mpdavis.com
+      DIGEST_TO: michael@mpdavis.com
+      DIGEST_LINK: https://kalshi.mpdavis.com
+    volumes:
+      - kalshi:/data:ro
+    tmpfs:
+      - /tmp:size=16m
+    cpus: 0.25
+    mem_limit: 256m
+
   # Control plane at kalshi.mpdavis.com (tailnet-only, no forward auth). Reads
   # the other services' databases. It mounts the volume read-write for its two writes:
   # the kill switch writes /data/live.sqlite.halted and cancels resting bot orders, and
