@@ -166,30 +166,24 @@ services:
       start_period: 5m
 
   # Emails the last 24 hours (status, P&L, fills, what rests) from kalshi-ui's API and
-  # live.sqlite, once a day at 06:30 ET, after Kalshi's credit run around 06:00. It never
-  # trades and gets no Kalshi key. Preview without sending:
-  #   docker compose -p trading run --rm kalshi-digest -c 'kalshi-trader digest --dry-run ...'
+  # live.sqlite, then exits. It never trades and gets no Kalshi key.
   kalshi-digest:
     <<: *hardening
     image: ghcr.io/mpdavis/kalshi-trader:1.0.189
-    restart: unless-stopped
+    # doco-cd's scheduler starts it; a scheduled job must not have a restart policy.
+    restart: "no"
     init: true
-    entrypoint: ["/bin/sh"]
-    # Sleeps to the next 06:30 ET before each run, so a restart never sends twice.
-    # The || keeps one failed send (Resend down, kalshi-ui unreachable) from
-    # restarting the loop; the reason is in the logs.
     command:
-      - -c
-      - |
-        while true; do
-          python -c 'import datetime as d, time, zoneinfo
-        n = d.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
-        t = n.replace(hour=6, minute=30, second=0, microsecond=0)
-        t += d.timedelta(days=t <= n)
-        time.sleep(t.timestamp() - time.time())'
-          kalshi-trader digest --ui-url=http://kalshi-ui:8080 --data-dir=/data \
-            || echo "kalshi-digest: digest failed with exit $$?"
-        done
+      - digest
+      - --ui-url=http://kalshi-ui:8080
+      - --data-dir=/data
+    labels:
+      cd.doco.job.enabled: "true"
+      # 06:30 ET in doco-cd's TZ (America/Chicago), after Kalshi's credit run around 06:00 ET.
+      cd.doco.job.schedule: "30 5 * * *"
+      # With a timeout, doco-cd waits for the exit, so a failed send counts as a failed run
+      # (doco_cd_scheduled_run_errors_total) instead of a successful start.
+      cd.doco.job.timeout: "10m"
     environment:
       TZ: America/Chicago
       RESEND_API_KEY: ${RESEND_API_KEY:?resolved by doco-cd from external_secrets}
