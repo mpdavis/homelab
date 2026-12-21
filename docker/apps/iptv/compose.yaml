@@ -15,7 +15,7 @@ services:
   # All-in-one image: postgres, redis, celery and the web app under one
   # entrypoint that starts as root and drops each to uid 1000 itself.
   dispatcharr:
-    image: ghcr.io/dispatcharr/dispatcharr:latest@sha256:3716ebb0aba133fe8b3d311505dc49966b7fddff742d9ab710ccd19d04658195
+    image: ghcr.io/dispatcharr/dispatcharr:latest@sha256:edc4167e5fc344145ca8d5ce6db3d61a399bd8bc637fda0e1e12c60f8dbd9a66
     restart: unless-stopped
     environment:
       DISPATCHARR_ENV: aio
