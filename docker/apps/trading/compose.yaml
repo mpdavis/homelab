@@ -68,7 +68,7 @@ services:
   # can't fail this stack's deploys.
   polymarket-recorder:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.194
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.197
     restart: unless-stopped
     init: true
     command:
@@ -94,7 +94,7 @@ services:
   # 600 MB, filtered as it downloads) is posted around 18:30 ET.
   polymarket-trades:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.194
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.197
     # doco-cd's scheduler starts it; a scheduled job must not have a restart policy.
     restart: "no"
     init: true
