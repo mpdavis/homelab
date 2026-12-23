@@ -12,7 +12,7 @@ Services are grouped by what they do, not one stack each:
 | `downloads` | what acquires: qbittorrent (with gluetun, mousehole and pf-watchdog), holyarrs, prowlarr (its indexers), cross-seed, podfetch, listenarr |
 | `iptv` | dispatcharr, teamarr, ecm, game-thumbs |
 | `ai` | ollama, open-webui, and prompters (Modelfiles that turn an idea into a prompt for a given image model) |
-| `trading` | kalshi-trader: the Kalshi LIP recorder, live engine and control plane |
+| `trading` | kalshi-trader: the Kalshi LIP recorder, live engine and control plane, and the Polymarket US recorder |
 | `authentik` | the identity provider every forward-auth site and OIDC app uses |
 | `docs`, `homepage` | one app each |
 | `proxy` | the host's Caddy instances, and CrowdSec watching the public one |
