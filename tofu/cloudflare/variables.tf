@@ -27,7 +27,6 @@ variable "records" {
     holyarrs       = "compose_tailnet"
     paperless      = "compose_tailnet"
     ai             = "compose_tailnet"
-    trading        = "compose_tailnet"
     kalshi         = "compose_tailnet"
     proxmox        = "infra_tailnet"
     birdnet        = "infra_tailnet"

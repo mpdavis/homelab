@@ -1,22 +1,11 @@
 name: trading
 
-# trader and trading-dashboard run ghcr.io/mpdavis/algo-trading (source in
-# mpdavis/algo-trading), against the Alpaca paper account. Strategies keep their
-# state in the shared volume, one directory each; the dashboard only reads it.
-#
 # The kalshi-* services run ghcr.io/mpdavis/kalshi-trader (source in
 # mpdavis/kalshi-trader) against the Kalshi production API. kalshi-live places
 # real orders (tagged `lip-`; it never touches orders placed by hand). The
 # recorder only reads market data, and the control plane writes only its kill
 # switch and settings overrides. The shadow engine (`kalshi-trader run` without
 # --live) is paused; it last ran here as kalshi-shadow, see #1061 to bring it back.
-x-alpaca: &alpaca
-  TZ: America/Chicago
-  ALPACA_API_KEY: ${ALPACA_PAPER_API_KEY:?resolved by doco-cd from external_secrets}
-  ALPACA_API_SECRET: ${ALPACA_PAPER_API_SECRET:?resolved by doco-cd from external_secrets}
-  ALPACA_IS_PAPER: "true"
-  STRATEGIES: pairs,orb,selloff
-
 x-kalshi: &kalshi
   TZ: America/Chicago
   KALSHI_ENV: prod
@@ -45,64 +34,6 @@ x-hardening: &hardening
     - ALL
 
 services:
-  # Runs every strategy in STRATEGIES under one LumiBot trader. They share the
-  # account, so no two may trade the same symbol; `live` refuses to start if
-  # they do. Listed rather than left to the default (every strategy), so an
-  # image bump never starts trading a new strategy unasked.
-  trader:
-    <<: *hardening
-    image: ghcr.io/mpdavis/algo-trading:1.0.21
-    restart: unless-stopped
-    init: true
-    command: ["live"]
-    environment:
-      <<: *alpaca
-      # The two pairs that passed Engle-Granger on Oct 2025 – Oct 2026 closes.
-      PAIRS_PAIRS: JBHT/KNX,UPS/ODFL
-    volumes:
-      - state:/data
-    # LumiBot's logs and market-data cache. Bounded, so a runaway cache fails
-    # the container instead of eating host memory.
-    tmpfs:
-      - /tmp:size=512m
-    cpus: 1
-    mem_limit: 2g
-    healthcheck:
-      # Each strategy's heartbeat advances on every completed iteration, which
-      # only happens in market hours; the default 96h covers a holiday weekend.
-      test: ["CMD", "algo-trading", "healthcheck"]
-      interval: 15m
-      timeout: 30s
-      retries: 1
-      start_period: 2m
-
-  # Read-only view of the account and each strategy's state, behind Authentik
-  # at trading.mpdavis.com.
-  trading-dashboard:
-    <<: *hardening
-    image: ghcr.io/mpdavis/algo-trading:1.0.21
-    restart: unless-stopped
-    init: true
-    command: ["dashboard"]
-    environment:
-      <<: *alpaca
-    volumes:
-      - state:/data:ro
-    tmpfs:
-      - /tmp:size=64m
-    cpus: 0.5
-    mem_limit: 512m
-    healthcheck:
-      # The slim image has no curl or wget.
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=5)"]
-      interval: 60s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
-    networks:
-      - default
-      - proxy
-
   # Order books and trades of the 300 most promising quiet incentive programs,
   # re-scanned hourly. Writes only changes, so quiet books cost almost nothing.
   kalshi-recorder:
@@ -241,11 +172,6 @@ services:
       - proxy
 
 volumes:
-  # One directory per strategy (state and heartbeat). Losing it is recoverable:
-  # pairs and selloff re-adopt open positions from the account, and orb closes
-  # any SPY position that is not today's trade.
-  # Not `data`: QuantDinger's old trading_data volume still holds its files.
-  state:
   # SQLite databases for the recorder (lip.sqlite), the paused shadow engine
   # (shadow.sqlite, history only), the live engine (live.sqlite, plus live.sqlite.halted
   # after a kill-switch trip) and the settings (settings.sqlite). Losing it loses history
