@@ -150,8 +150,9 @@ services:
       retries: 3
       start_period: 5m
 
-  # Emails the last 24 hours (status, P&L, fills, what rests) from kalshi-ui's API and
-  # live.sqlite, then exits. It never trades and gets no Kalshi key.
+  # Emails the previous day, midnight to midnight ET (Claude's summary, status, P&L, payouts,
+  # what rests, code deployed), from kalshi-ui's API and live.sqlite, then exits. It never
+  # trades and gets no Kalshi key.
   kalshi-digest:
     <<: *hardening
     image: ghcr.io/mpdavis/kalshi-trader:1.0.206
@@ -164,15 +165,16 @@ services:
       - --data-dir=/data
     labels:
       cd.doco.job.enabled: "true"
-      # 06:30 ET in doco-cd's TZ (America/Chicago), after Kalshi's credit run around 06:00 ET.
-      cd.doco.job.schedule: "30 5 * * *"
+      # 05:00 ET in doco-cd's TZ (America/Chicago), before Kalshi's credit run around 06:00 ET.
+      cd.doco.job.schedule: "0 4 * * *"
       # With a timeout, doco-cd waits for the exit, so a failed send counts as a failed run
       # (doco_cd_scheduled_run_errors_total) instead of a successful start.
       cd.doco.job.timeout: "10m"
     environment:
       TZ: America/Chicago
       RESEND_API_KEY: ${RESEND_API_KEY:?resolved by doco-cd from external_secrets}
-      DIGEST_FROM: digest@trader.mpdavis.com
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?resolved by doco-cd from external_secrets}
+      DIGEST_FROM: Trading Engine <digest@trader.mpdavis.com>
       DIGEST_TO: michael@mpdavis.com,elarssen91@gmail.com
       DIGEST_LINK: https://kalshi.mpdavis.com
     # Read-write although it only reads (SQLite mode=ro): live.sqlite is WAL, and a read-only
