@@ -173,6 +173,7 @@ services:
     environment:
       TZ: America/Chicago
       RESEND_API_KEY: ${RESEND_API_KEY:?resolved by doco-cd from external_secrets}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?resolved by doco-cd from external_secrets}
       DIGEST_FROM: Trading Engine <digest@trader.mpdavis.com>
       DIGEST_TO: michael@mpdavis.com,elarssen91@gmail.com
       DIGEST_LINK: https://kalshi.mpdavis.com
