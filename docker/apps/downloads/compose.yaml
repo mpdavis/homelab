@@ -220,7 +220,7 @@ services:
 
   listenarr:
     # Only canary prereleases are published so far.
-    image: ghcr.io/listenarrs/listenarr:canary-1.11.10
+    image: ghcr.io/listenarrs/listenarr:canary-1.11.11
     restart: unless-stopped
     user: "1000:1000"
     security_opt:
