@@ -236,7 +236,7 @@ services:
       - proxy
 
   podfetch:
-    image: samuel19982/podfetch:v6.1.0
+    image: samuel19982/podfetch:v6.1.1
     restart: unless-stopped
     # The owner of the files it already has on the NFS share.
     user: "1000:1000"
