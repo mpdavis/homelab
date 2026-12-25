@@ -204,10 +204,12 @@ services:
       - --data-dir=/data
     environment:
       <<: *kalshi
-      # Settings editing from the control plane (kalshi-trader settings plan, phase e). Writes
-      # need a named token; only each token's SHA-256 is here. Rights: loosen = any change
-      # inside the KALSHI_GUARD_* bounds (resting ≤ 80% cash, fill ≤ $50, daily cap ≤ 40% equity).
+      # Settings editing from the control plane, inside the KALSHI_GUARD_* bounds. No token
+      # needed, since only the tailnet reaches this page: never add it to the public Caddyfile
+      # with this off. A known token (only its SHA-256 is here) still puts its name in the
+      # change log, which otherwise says no-token.
       KALSHI_UI_SETTINGS_EDIT: "on"
+      KALSHI_UI_EDIT_TOKEN_REQUIRED: "off"
       KALSHI_UI_EDIT_TOKENS: "owner:b3fbf41416ede331338a0842acf7b4e4ffd583a7376bf1fe5ad90a7152178787:loosen,operator:cf8ba37de8af72f0a32fc79de7badda97d4f4af94f28167519b87d0c98ee50c2:loosen"
       # Until KALSHI_UI_FORWARDED_ALLOW_IPS is set (from `docker network inspect proxy`), kalshi-ui
       # trusts no proxy for X-Forwarded-For: logs show the proxy's address, the client's claim beside it.
