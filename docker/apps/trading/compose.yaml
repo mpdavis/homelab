@@ -20,10 +20,12 @@ x-kalshi: &kalshi
   # are required: they wait, with no orders, rather than fall back to the code defaults.
   KALSHI_SETTINGS_FILE: /config/kalshi-settings.json
   # Hard bounds the settings can't pass (kalshi-trader docs/settings, "Guards"): resting bids
-  # at most 80% of cash, one fill (the per-market cap) at most $50, and the daily fill cap at
-  # most 40% of equity at each plan start. Read from here only, never from the settings.
+  # at most 80% of cash, one fill (the per-market cap) at most $50, one fill on the expensive
+  # side (rich_max_fill, 0 = off) at most $100, and the daily fill cap at most 40% of equity at
+  # each plan start. Read from here only, never from the settings.
   KALSHI_GUARD_MAX_CASH_FRACTION: "0.8"
   KALSHI_GUARD_MAX_FILL: "50"
+  KALSHI_GUARD_RICH_MAX_FILL: "100"
   KALSHI_GUARD_DAILY_FILL_EQUITY_FRACTION: "0.4"
 
 x-hardening: &hardening
