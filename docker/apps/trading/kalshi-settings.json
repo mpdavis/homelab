@@ -35,9 +35,9 @@
       },
       "group_limit": {
         "actor": "operator",
-        "reason": "Owner, 12-12: raise exposure (sizes to 5000, $50/market). Burst limit to 3x the largest size, the code default, so one full 5000-contract order filling is not a burst; 1500 would trip on any single fill above 1500. Set before sizes (next version).",
-        "value": "15000",
-        "version": 19
+        "reason": "Review 12-17 (research/sell-on-fill-2026-12-17.md, PR #110): since the 12-12 scale-up fills lost $639 in 4.6 days ($139/day) against ~$100/day of rewards. Replaying those fills, orders above 1000 contracts and sides above 3c lose more than the reward they add (3c/$15/1000: about +$7/day net vs -$39/day now). Back to the pre-12-12 caps; top 200 and max_books 8000 stay.",
+        "value": "1500",
+        "version": 26
       },
       "hazard_prior": {
         "actor": "operator",
@@ -89,15 +89,15 @@
       },
       "max_event_collateral": {
         "actor": "operator",
-        "reason": "Owner, 12-12: $20 -> $75 with sizes to 5000 and the $50 per-market cap, so one ladder can hold 1.5 full-size markets; max_markets_per_series stays 5.",
-        "value": "75",
-        "version": 21
+        "reason": "Review 12-17 (research/sell-on-fill-2026-12-17.md, PR #110): since the 12-12 scale-up fills lost $639 in 4.6 days ($139/day) against ~$100/day of rewards. Replaying those fills, orders above 1000 contracts and sides above 3c lose more than the reward they add (3c/$15/1000: about +$7/day net vs -$39/day now). Back to the pre-12-12 caps; top 200 and max_books 8000 stay.",
+        "value": "20",
+        "version": 26
       },
       "max_market_collateral": {
         "actor": "operator",
-        "reason": "Owner, 12-12: $15 -> $50 with sizes up to 5000 (v20), now that KALSHI_GUARD_MAX_FILL is 50 (homelab #1236, deployed 20:27 CT). The plan model (20:18 CT plan, best size per side, fill_cost_weight 0.5) puts net edge at $60 -> $105/day and resting $605 -> $1,630; the model has run well above realized results. Worst single fill $15 -> $50. Event cap $75 (v21), daily fill cap $500 (v22), burst limit 15000 (v19).",
-        "value": "50",
-        "version": 23
+        "reason": "Review 12-17 (research/sell-on-fill-2026-12-17.md, PR #110): since the 12-12 scale-up fills lost $639 in 4.6 days ($139/day) against ~$100/day of rewards. Replaying those fills, orders above 1000 contracts and sides above 3c lose more than the reward they add (3c/$15/1000: about +$7/day net vs -$39/day now). Back to the pre-12-12 caps; top 200 and max_books 8000 stay.",
+        "value": "15",
+        "version": 26
       },
       "max_markets_per_series": {
         "actor": "operator",
@@ -107,9 +107,9 @@
       },
       "max_price": {
         "actor": "operator",
-        "reason": "Owner, 12-12, after a ~$4,580 deposit (cash $432 -> $5,012): back to 6c, the replay study value (PR #99, research/idle-cash-levers-2026-12-07.md: +$1.93 to +$3.41/day, 0 added fills in 21 days). The 12-08 revert to 3c was for two fills on Carbon Arc alt-data ladders; v14 keeps all 175 of those series at 3c. Watch: fills above 3c outside Carbon Arc in the daily reviews.",
-        "value": "0.06",
-        "version": 15
+        "reason": "Review 12-17 (research/sell-on-fill-2026-12-17.md, PR #110): since the 12-12 scale-up fills lost $639 in 4.6 days ($139/day) against ~$100/day of rewards. Replaying those fills, orders above 1000 contracts and sides above 3c lose more than the reward they add (3c/$15/1000: about +$7/day net vs -$39/day now). Back to the pre-12-12 caps; top 200 and max_books 8000 stay.",
+        "value": "0.03",
+        "version": 26
       },
       "max_slide": {
         "actor": "operator",
@@ -171,6 +171,12 @@
         "value": 30.0,
         "version": 11
       },
+      "offload_on_fill": {
+        "actor": "operator",
+        "reason": "Review 12-17 (research/sell-on-fill-2026-12-17.md, PR #110): since the 12-12 scale-up fills lost $639 in 4.6 days ($139/day) against ~$100/day of rewards. Replaying those fills, orders above 1000 contracts and sides above 3c lose more than the reward they add (3c/$15/1000: about +$7/day net vs -$39/day now). Back to the pre-12-12 caps; top 200 and max_books 8000 stay.",
+        "value": true,
+        "version": 26
+      },
       "payout_cushion": {
         "actor": "operator",
         "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
@@ -194,6 +200,18 @@
         "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 60.0,
         "version": 11
+      },
+      "rich_max_fill": {
+        "actor": "no-token",
+        "reason": "Owner: start the rich lane at 96c and above (kalshi-trader#108)",
+        "value": "100",
+        "version": 27
+      },
+      "rich_min_price": {
+        "actor": "no-token",
+        "reason": "Owner: start the rich lane at 96c and above (kalshi-trader#108)",
+        "value": "0.96",
+        "version": 27
       },
       "series_cooldown_exclude": {
         "actor": "operator",
@@ -233,9 +251,9 @@
       },
       "sizes": {
         "actor": "operator",
-        "reason": "Owner, 12-12: raise exposure after the deposit (cash $5,012, resting ~$490 of a $3,970 budget). 27 of 54 quotes sat at the 1000 maximum. The plan model (20:18 CT plan, per-side best size, fill_cost_weight 0.5) puts net edge at $60 -> $105/day and resting $605 -> $1,630 with these sizes and a $50 market cap (compose guard change pending); the model has run well above realized results, so the gain is relative. Each side still takes the size with the best net edge.",
-        "value": "250,500,1000,1500,2500,5000",
-        "version": 20
+        "reason": "Review 12-17 (research/sell-on-fill-2026-12-17.md, PR #110): since the 12-12 scale-up fills lost $639 in 4.6 days ($139/day) against ~$100/day of rewards. Replaying those fills, orders above 1000 contracts and sides above 3c lose more than the reward they add (3c/$15/1000: about +$7/day net vs -$39/day now). Back to the pre-12-12 caps; top 200 and max_books 8000 stay.",
+        "value": "250,500,1000",
+        "version": 26
       },
       "sweep_block_min_count": {
         "actor": "operator",
@@ -391,5 +409,5 @@
       }
     }
   },
-  "version": 25
+  "version": 27
 }
