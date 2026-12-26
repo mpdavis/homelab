@@ -16,10 +16,10 @@
         "version": 11
       },
       "exclude_prefixes": {
-        "actor": "operator",
-        "reason": "Item 50: the period pull (PR #90, 1.0.157, period_pull_minutes 120) replaces the v9 stopgap list of 158 November alt-data series. Replay 11-20..12-02: it avoids the 4 APP fills ($32.36) for $7.62 of reward forfeited (net +$24.66), while excluding the families outright roughly breaks even ($33.39 earned after period end vs $32.36 lost). The sweep block (PR #89, 1.0.155) is live too. KXRT, KXYTVIEWSHIGH and KXMAXSHIPSHORMUZ stay excluded.",
-        "value": "KXAAAGAS,KXACTBLUETOP,KXGOOGSHARE,KXANTHSHARE,KXDEEPSHARE,KXLLM1,KXTRUMPPHOTO,KXTRUTHSOCIAL,KXTOKENUSE,KXHORMUZWEEKLY,KXTRUMPNUMSTATES,KXAPRPOTUS,KXKEVCOUNT,KXNVDACEO,KXYTVIEWSW,KXYTVIEWSHIGH,KXMAXSHIPSHORMUZ,KXRT",
-        "version": 10
+        "actor": "no-token",
+        "reason": "Owner, 12-26: stop quoting CPI and PCE. Replay of 12-17..12-26: avoids $51 of fills for $15 of rewards (net +$35, mostly five $10 fills); before 12-17 these markets about broke even.",
+        "value": "KXAAAGAS,KXACTBLUETOP,KXGOOGSHARE,KXANTHSHARE,KXDEEPSHARE,KXLLM1,KXTRUMPPHOTO,KXTRUTHSOCIAL,KXTOKENUSE,KXHORMUZWEEKLY,KXTRUMPNUMSTATES,KXAPRPOTUS,KXKEVCOUNT,KXNVDACEO,KXYTVIEWSW,KXYTVIEWSHIGH,KXMAXSHIPSHORMUZ,KXRT,KXCPI,KXPCE",
+        "version": 28
       },
       "fill_cooldown_minutes": {
         "actor": "operator",
@@ -409,5 +409,5 @@
       }
     }
   },
-  "version": 27
+  "version": 28
 }
