@@ -40,7 +40,7 @@ services:
   # re-scanned hourly. Writes only changes, so quiet books cost almost nothing.
   kalshi-recorder:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.221
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.223
     restart: unless-stopped
     init: true
     # What it scans and records: kalshi-settings.json (x-kalshi above).
@@ -72,7 +72,7 @@ services:
   # take both variables out until there is a good one.
   polymarket-recorder:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.221
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.223
     restart: unless-stopped
     init: true
     command:
@@ -100,7 +100,7 @@ services:
   # 600 MB, filtered as it downloads) is posted around 18:30 ET.
   polymarket-trades:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.221
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.223
     # doco-cd's scheduler starts it; a scheduled job must not have a restart policy.
     restart: "no"
     init: true
@@ -133,7 +133,7 @@ services:
   # the engine starts over. Stopping it (SIGTERM) cancels every resting bot order.
   kalshi-live:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.221
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.223
     restart: on-failure:5
     init: true
     stop_grace_period: 30s
@@ -161,7 +161,7 @@ services:
   # trades and gets no Kalshi key.
   kalshi-digest:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.221
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.223
     # doco-cd's scheduler starts it; a scheduled job must not have a restart policy.
     restart: "no"
     init: true
@@ -198,7 +198,7 @@ services:
   # settings edits write /data/settings.sqlite (seeded from kalshi-settings.json when empty).
   kalshi-ui:
     <<: *hardening
-    image: ghcr.io/mpdavis/kalshi-trader:1.0.221
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.223
     restart: unless-stopped
     init: true
     command:
