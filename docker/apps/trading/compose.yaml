@@ -208,6 +208,10 @@ services:
       - --data-dir=/data
     environment:
       <<: *kalshi
+      # Counts the Polymarket US account in Portfolio (read-only requests). A bad key is shown on
+      # the page and stops nothing.
+      POLYMARKET_US_API_KEY_ID: ${POLYMARKET_US_API_KEY_ID:?resolved by doco-cd from external_secrets}
+      POLYMARKET_US_SECRET_KEY: ${POLYMARKET_US_SECRET_KEY:?resolved by doco-cd from external_secrets}
       # Settings editing from the control plane, inside the KALSHI_GUARD_* bounds. No token
       # needed, since only the tailnet reaches this page: never add it to the public Caddyfile
       # with this off. A known token (only its SHA-256 is here) still puts its name in the
