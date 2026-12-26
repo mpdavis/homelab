@@ -6,7 +6,7 @@ services:
   # their own: the aliases are how the other apps and Caddy still reach them by
   # the names already stored in the apps' databases.
   gluetun:
-    image: qmcgaw/gluetun:v3.41.3
+    image: qmcgaw/gluetun:v3.41.4
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
