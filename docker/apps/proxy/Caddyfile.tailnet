@@ -96,6 +96,12 @@ kalshi.mpdavis.com {
 	reverse_proxy kalshi-ui:8080
 }
 
+# No forward auth: Silo has its own login, and its native apps could not get past
+# Authentik.
+silo.mpdavis.com {
+	reverse_proxy silo:8080
+}
+
 # /health ahead of auth for Gatus, like /ping on prowlarr.
 ai.mpdavis.com {
 	route {

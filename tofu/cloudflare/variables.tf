@@ -25,6 +25,7 @@ variable "records" {
     prowlarr       = "compose_tailnet"
     listenarr      = "compose_tailnet"
     holyarrs       = "compose_tailnet"
+    silo           = "compose_tailnet"
     paperless      = "compose_tailnet"
     ai             = "compose_tailnet"
     kalshi         = "compose_tailnet"

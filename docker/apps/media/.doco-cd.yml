@@ -1,5 +1,9 @@
+# Silo backs up and migrates its database on the first start of a new build, which
+# can outlast doco-cd's 180s default. Matches the image's 20m start_period.
+timeout: 1200
 external_secrets:
   # Plex claim token from https://plex.tv/claim. Consumed only on plex's first
   # start, while /config holds no server token, but the secret has to keep
   # existing or every later deploy of this stack fails on ${PLEX_CLAIM:?}.
   PLEX_CLAIM: 44c5bf30-2bee-435d-879c-b51d013e99e7
+  SILO_SECRET_KEY: d4d6495a-8a85-4f27-a475-b52c017e8425

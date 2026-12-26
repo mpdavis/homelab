@@ -135,6 +135,48 @@ services:
     networks:
       - proxy
 
+  # One container holding Silo, its PostgreSQL and its Redis. s6 starts as root
+  # and drops to PUID/PGID, and the image ships its own healthcheck.
+  silo:
+    image: ghcr.io/silo-server/silo-server:build-3895
+    restart: unless-stopped
+    # Silo drains its streams before PostgreSQL shuts down; Docker's default
+    # 10s would kill the database mid-way.
+    stop_grace_period: 2m
+    # Half the default weight: library scans and software transcodes yield to
+    # kalshi-live, which shares this host's four cores.
+    cpu_shares: 512
+    environment:
+      TZ: America/Chicago
+      PUID: "1000"
+      PGID: "1000"
+      # Encrypts the credentials in Silo's database, which cannot be opened
+      # without it. Never rotate it in place.
+      SECRET_KEY: ${SILO_SECRET_KEY:?resolved by doco-cd from external_secrets}
+      # Off in the image; Watch Party needs it.
+      ENABLE_REDIS: "true"
+      SILO_PUBLIC_URL: https://silo.mpdavis.com
+    # NVENC/NVDEC for transcoding, as for emby.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids: [nvidia.com/gpu=all]
+              capabilities: [gpu]
+    volumes:
+      - silo-config:/config
+      - silo-transcode:/tmp/silo-transcode
+      - silo-downloads:/tmp/silo-download-artifacts
+      - type: volume
+        source: media
+        target: /media
+        read_only: true
+        volume:
+          nocopy: true
+    networks:
+      - proxy
+
 volumes:
   # SQLite database.
   config:
@@ -147,7 +189,13 @@ volumes:
   # Transcoding scratch. The image declares /transcode a volume, so without a
   # named one every recreate would leave an anonymous volume behind.
   plex-transcode:
-  # Emby's and plex's libraries, and audiobookshelf's /media/audiobooks and
+  # Silo's PostgreSQL cluster, Redis data, artwork and plugins.
+  silo-config:
+  # Transcoding scratch.
+  silo-transcode:
+  # Files Silo prepares for offline downloads.
+  silo-downloads:
+  # Emby's, plex's and silo's libraries, and audiobookshelf's /media/audiobooks and
   # /media/podcasts, where the downloads stack writes. The NAS offers NFSv3
   # only.
   media:

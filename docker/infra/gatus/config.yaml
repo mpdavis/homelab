@@ -74,6 +74,10 @@ endpoints:
     # the app's database is unreachable, which a login page would not show.
     url: https://holyarrs.mpdavis.com/healthz
     conditions: *open-conditions
+  - name: silo
+    group: external-open
+    url: https://silo.mpdavis.com/api/v1/health
+    conditions: *open-conditions
   # LAN hosts outside Docker, served by this host's Caddy.
   - name: birdnet
     group: external-open
@@ -206,6 +210,11 @@ endpoints:
     group: dns
     url: "1.1.1.1"
     dns: {query-type: A, query-name: holyarrs.mpdavis.com}
+    conditions: *compose-tailnet-dns
+  - name: dns-silo
+    group: dns
+    url: "1.1.1.1"
+    dns: {query-type: A, query-name: silo.mpdavis.com}
     conditions: *compose-tailnet-dns
   - name: dns-paperless
     group: dns

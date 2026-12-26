@@ -48,6 +48,7 @@ services:
       - podfetch.mpdavis.com:10.0.1.57
       - prowlarr.mpdavis.com:10.0.1.57
       - qbit.mpdavis.com:10.0.1.57
+      - silo.mpdavis.com:10.0.1.57
       - teamarr.mpdavis.com:10.0.1.57
       - kalshi.mpdavis.com:10.0.1.57
       - birdnet.mpdavis.com:10.0.1.58
