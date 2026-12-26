@@ -9,3 +9,6 @@ external_secrets:
   RESEND_API_KEY: c9efa94a-dd2c-4d12-b8ad-b525011d9987
   # Claude API key, for kalshi-digest's summary.
   ANTHROPIC_API_KEY: e3284035-659f-44ce-a635-b52a00078799
+  # Polymarket US API key, for polymarket-recorder's market data (it has no code to place orders).
+  POLYMARKET_US_API_KEY_ID: c4d4f10c-eaf1-4106-b489-b52800056b28
+  POLYMARKET_US_SECRET_KEY: 2065a78c-c7b4-4115-975d-b52800054904

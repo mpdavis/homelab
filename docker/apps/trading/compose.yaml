@@ -64,10 +64,12 @@ services:
       retries: 3
       start_period: 5m
 
-  # Order books of the 50 most promising Polymarket US incentive programs' markets, from its
-  # public API (kalshi-trader docs/polymarket-us.md). It never trades and gets no key of any
-  # exchange. It stays up and retries when Polymarket is down (Thursdays 06:00-08:00 ET), so it
-  # can't fail this stack's deploys.
+  # Order books and trades of the 50 most promising Polymarket US incentive programs' markets,
+  # as they happen, from its WebSocket (kalshi-trader docs/polymarket-us.md). That needs the
+  # Polymarket US key; without one it polls books from the public API. It has no code to place
+  # an order, and gets no Kalshi key. It stays up and retries when Polymarket is down (Thursdays
+  # 06:00-08:00 ET), so that can't fail this stack's deploys. A refused key does make it exit:
+  # take both variables out until there is a good one.
   polymarket-recorder:
     <<: *hardening
     image: ghcr.io/mpdavis/kalshi-trader:1.0.221
@@ -79,6 +81,8 @@ services:
       - --db=/data/polymarket_us/lip.sqlite
     environment:
       TZ: America/Chicago
+      POLYMARKET_US_API_KEY_ID: ${POLYMARKET_US_API_KEY_ID:?resolved by doco-cd from external_secrets}
+      POLYMARKET_US_SECRET_KEY: ${POLYMARKET_US_SECRET_KEY:?resolved by doco-cd from external_secrets}
     volumes:
       - kalshi:/data
     tmpfs:
