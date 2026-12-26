@@ -8,7 +8,7 @@ Services are grouped by what they do, not one stack each:
 
 | Stack | Holds |
 |---|---|
-| `media` | what serves a library: emby, audiobookshelf |
+| `media` | what serves a library: emby, plex, silo, audiobookshelf |
 | `downloads` | what acquires: qbittorrent (with gluetun, mousehole and pf-watchdog), holyarrs, prowlarr (its indexers), cross-seed, podfetch, listenarr |
 | `iptv` | dispatcharr, teamarr, ecm, game-thumbs |
 | `ai` | ollama, open-webui, and prompters (Modelfiles that turn an idea into a prompt for a given image model) |

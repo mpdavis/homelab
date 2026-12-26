@@ -7,6 +7,10 @@
         icon: plex.png
         href: https://plex.mpdavis.com
         description: Media server
+    - Silo:
+        icon: mdi-silo
+        href: https://silo.mpdavis.com
+        description: Media server
     - HolyArrs:
         icon: mdi-shimmer
         href: https://holyarrs.mpdavis.com
