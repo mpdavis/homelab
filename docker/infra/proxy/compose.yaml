@@ -2,7 +2,7 @@ name: proxy
 
 services:
   caddy-tailnet:
-    image: ghcr.io/mpdavis/caddy-cloudflare:latest@sha256:c92d3875ce945fbc5bc45f3984ecb697ef03d16430560b8c26a3734ab3e3fe69
+    image: ghcr.io/mpdavis/caddy-cloudflare:latest@sha256:00e6a5bf66dd7504cee49cfee727bd2fe6a4c1d6d92f57b01647fde44b51e29d
     restart: unless-stopped
     cpus: 0.5
     mem_limit: 128m
