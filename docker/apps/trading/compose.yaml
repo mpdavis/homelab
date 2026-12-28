@@ -122,6 +122,42 @@ services:
     cpus: 0.5
     mem_limit: 512m
 
+  # REAL ORDERS on Polymarket US, with the account's one key: 1-cent bids where its scan says
+  # they'd earn rewards, to learn whether they do (kalshi-trader docs/polymarket-us.md, "The
+  # pilot"). At most $100 in bids and fills over its whole life, $5 a market, $15 an event, and
+  # it halts after $10 of fills in a day. Those are built in; options can only lower them. The
+  # $100 is counted in /data/polymarket_us/live.sqlite: losing that file starts it again.
+  # Halted, it stays up with no orders until Resume pilot on kalshi-ui's Polymarket page. An
+  # open order placed by hand on the account halts it. Stopping it cancels its orders, and
+  # they expire within 15 minutes regardless.
+  polymarket-pilot:
+    <<: *hardening
+    image: ghcr.io/mpdavis/kalshi-trader:1.0.233
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    command:
+      - polymarket
+      - pilot
+      - --live
+      - --db=/data/polymarket_us/live.sqlite
+    environment:
+      TZ: America/Chicago
+      POLYMARKET_US_API_KEY_ID: ${POLYMARKET_US_API_KEY_ID:?resolved by doco-cd from external_secrets}
+      POLYMARKET_US_SECRET_KEY: ${POLYMARKET_US_SECRET_KEY:?resolved by doco-cd from external_secrets}
+    volumes:
+      - kalshi:/data
+    tmpfs:
+      - /tmp:size=64m
+    cpus: 0.5
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "kalshi-trader", "health", "--db", "/data/polymarket_us/live.sqlite"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 2m
+
   # REAL ORDERS. Quotes the top LIP programs, bidding at the reference price behind the
   # existing queue, inside the caps and guards. What it quotes, at what price and size, and
   # when it pulls or cools off are in kalshi-settings.json (x-kalshi above), edited from
@@ -209,8 +245,8 @@ services:
       - --data-dir=/data
     environment:
       <<: *kalshi
-      # Counts the Polymarket US account in Portfolio (read-only requests). A bad key is shown on
-      # the page and stops nothing.
+      # Counts the Polymarket US account in Portfolio, and cancels every order on it when trading
+      # or the pilot is stopped from the page. A bad key is shown on the page and stops nothing.
       POLYMARKET_US_API_KEY_ID: ${POLYMARKET_US_API_KEY_ID:?resolved by doco-cd from external_secrets}
       POLYMARKET_US_SECRET_KEY: ${POLYMARKET_US_SECRET_KEY:?resolved by doco-cd from external_secrets}
       # Settings editing from the control plane, inside the KALSHI_GUARD_* bounds. No token
@@ -242,7 +278,7 @@ services:
 
 volumes:
   # SQLite databases for the recorder (lip.sqlite), Polymarket US's recorder
-  # (polymarket_us/lip.sqlite), the paused shadow engine
+  # (polymarket_us/lip.sqlite) and pilot (polymarket_us/live.sqlite), the paused shadow engine
   # (shadow.sqlite, history only), the live engine (live.sqlite, plus live.sqlite.halted
   # after a kill-switch trip) and the settings (settings.sqlite). Losing it loses history
   # and any settings change not yet committed to kalshi-settings.json: a fresh volume's

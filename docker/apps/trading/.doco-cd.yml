@@ -11,7 +11,7 @@ external_secrets:
   ANTHROPIC_API_KEY: e3284035-659f-44ce-a635-b52a00078799
   # GitHub token, Contents: read on mpdavis/kalshi-trader only, for kalshi-digest's release notes.
   GITHUB_TOKEN: c87ceb48-9ed2-4352-b8b0-b52c018339d1
-  # Polymarket US API key, for polymarket-recorder's market data and
-  # kalshi-ui's reading of the account (neither has code to place orders).
+  # Polymarket US API key: polymarket-recorder's market data, polymarket-pilot's orders, and
+  # kalshi-ui's reading of the account and its kill switch.
   POLYMARKET_US_API_KEY_ID: c4d4f10c-eaf1-4106-b489-b52800056b28
   POLYMARKET_US_SECRET_KEY: 2065a78c-c7b4-4115-975d-b52800054904
