@@ -170,7 +170,7 @@ services:
       - watch
       - --margin=0.02
       - --db=/data/rfq.sqlite
-    cpus: 0.5
+    cpus: 1
     mem_limit: 512m
     healthcheck:
       test: ["CMD", "kalshi-trader", "health", "--db", "/data/rfq.sqlite"]
