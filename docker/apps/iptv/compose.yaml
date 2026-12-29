@@ -74,7 +74,7 @@ services:
   # Hardened per upstream's docker-compose.mcp.yml: it sees only the credential
   # projection ECM writes, never /config.
   ecm-mcp:
-    image: ghcr.io/motwakorb/enhancedchannelmanager-mcp:latest@sha256:4312802781d7e82b6d860520d16f2af99a2bd6b78a07880bcc26cb4569ab7b07
+    image: ghcr.io/motwakorb/enhancedchannelmanager-mcp:latest@sha256:37b52f9436cb1080d60afcb39ad134158bae96b201bae2e17db025672d68e782
     restart: unless-stopped
     # The sidecar rejects a projection it does not own.
     user: "1000:1000"
