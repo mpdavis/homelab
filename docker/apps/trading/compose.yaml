@@ -158,6 +158,24 @@ services:
       retries: 3
       start_period: 2m
 
+  # Watches combo RFQs on college football and records what we would have quoted, for kalshi-ui's
+  # Combo RFQs page (kalshi-trader docs/rfq). It has no code to send a quote; the Kalshi key is for
+  # the RFQ feed. With no games listed, or Kalshi down, it stays up and looks again.
+  # Extends the recorder for its image, key and volume, so a version bump always covers both.
+  kalshi-rfq:
+    extends:
+      service: kalshi-recorder
+    command:
+      - rfq
+      - watch
+      - --margin=0.02
+      - --db=/data/rfq.sqlite
+    cpus: 0.5
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "kalshi-trader", "health", "--db", "/data/rfq.sqlite"]
+      start_period: 2m
+
   # REAL ORDERS. Quotes the top LIP programs, bidding at the reference price behind the
   # existing queue, inside the caps and guards. What it quotes, at what price and size, and
   # when it pulls or cools off are in kalshi-settings.json (x-kalshi above), edited from
@@ -278,7 +296,8 @@ services:
 
 volumes:
   # SQLite databases for the recorder (lip.sqlite), Polymarket US's recorder
-  # (polymarket_us/lip.sqlite) and pilot (polymarket_us/live.sqlite), the paused shadow engine
+  # (polymarket_us/lip.sqlite) and pilot (polymarket_us/live.sqlite), the RFQ watcher
+  # (rfq.sqlite), the paused shadow engine
   # (shadow.sqlite, history only), the live engine (live.sqlite, plus live.sqlite.halted
   # after a kill-switch trip) and the settings (settings.sqlite). Losing it loses history
   # and any settings change not yet committed to kalshi-settings.json: a fresh volume's
