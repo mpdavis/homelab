@@ -32,23 +32,10 @@ Trading is not touched. From the primary checkout:
 
 ## 2. Prepare the move
 
-Open these as PRs, and merge neither yet.
-
-**In this repo:**
-
-- `git mv docker/apps/trading docker/trading/trading`. Keep the directory and `name: trading`, so
-  the volume is still `trading_kalshi`.
-- A `docker/trading/proxy` stack like `docker/infra/proxy`, on `10.0.1.59`, with the
-  `kalshi.mpdavis.com` site moved from `docker/apps/proxy/Caddyfile.tailnet`. With its own Caddy,
-  Stop trading doesn't depend on the compose host.
-- `tofu/cloudflare`: a `trading_tailnet` target, and `kalshi` pointed at it.
-- `docker/infra/gatus/compose.yaml`: `kalshi.mpdavis.com` in `extra_hosts` to `10.0.1.59`.
-- `grafana-cloud/rules/docker-hosts.yml`: a `HostAgentAbsent` clause for `trading`. It is critical,
-  so not before the host is up.
-- The docs that say where the stack runs.
-
-**In kalshi-trader:** `COMPOSE` in `.github/workflows/build.yml` names the stack's path, for the PR
-that pins each new image. Point it at `docker/trading/trading/compose.yaml`.
+Two PRs, neither merged until step 3 says so: the one in this repo that moves the stack to
+`docker/trading/trading/`, gives the host its own Caddy and repoints DNS, Gatus and the host alert;
+and one in kalshi-trader that points its build workflow (`COMPOSE` in
+`.github/workflows/build.yml`) at the stack's new path.
 
 ## 3. Move
 
@@ -87,7 +74,8 @@ kalshi-trader's `main` meanwhile, and avoid the digest at 04:00 Central.
 7. On `apps`, `docker compose -p doco-cd start`. It sees the stack is gone from `docker/apps/` and
    removes the stopped containers. The old volume stays. Check that
    `docker ps -a --filter label=com.docker.compose.project=trading` ends up empty.
-8. Merge the kalshi-trader PR.
+8. Merge the kalshi-trader PR. It builds an image and deploys it, so kalshi-live restarts once more,
+   with no quotes for about 4 minutes.
 
 Keep the old volume for a week or two, then delete it by hand.
 

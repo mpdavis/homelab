@@ -8,6 +8,7 @@ locals {
     public          = local.net.public_ip
     compose_tailnet = local.net.service_ips.compose_tailnet
     infra_tailnet   = local.net.hosts.infra
+    trading_tailnet = local.net.hosts.trading
   }
 }
 

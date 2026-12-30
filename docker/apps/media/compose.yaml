@@ -144,7 +144,7 @@ services:
     # 10s would kill the database mid-way.
     stop_grace_period: 2m
     # Half the default weight: library scans and software transcodes yield to
-    # kalshi-live, which shares this host's four cores.
+    # everything else on this host's four cores.
     cpu_shares: 512
     environment:
       TZ: America/Chicago

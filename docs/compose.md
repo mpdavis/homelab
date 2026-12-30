@@ -3,7 +3,7 @@
 Everything runs as Docker Compose projects on three VMs: pve2's compose host,
 which holds the GPU and nearly every service; pve1's infra host, for what
 has to keep working while the compose host is down; and pve1's trading host, for
-kalshi-trader once it has moved ([trading-host.md](trading-host.md)).
+kalshi-trader alone ([trading-host.md](trading-host.md)).
 
 This page is the runbook: how a change reaches a host, how to bring one up, and
 what adding a service touches. The rules for writing a stack — exposure,
@@ -33,7 +33,7 @@ docker/
 | -------- | --------------------------- | ------------------------------------------------ |
 | `apps`   | VM 205 on pve2, `10.0.1.55` | every service, its two Caddies, the GPU          |
 | `infra`  | VM 206 on pve1, `10.0.1.58` | Gatus, ntfy, Caddy for LAN hosts (Proxmox, BirdNET) |
-| `trading` | VM 207 on pve1, `10.0.1.59` | its monitoring agent; kalshi-trader once moved |
+| `trading` | VM 207 on pve1, `10.0.1.59` | kalshi-trader and its Caddy |
 
 Each host runs one doco-cd, told which tree to deploy by its poll target: the
 compose host uses the default config, the others set `DOCO_TARGET` to their name
@@ -116,7 +116,7 @@ Alertmanager config: the agent and rules are standard Prometheus/Loki formats.
 
 ## Where Caddy runs
 
-Three instances, one per (host, exposure). All build the same image; only the
+Four instances, one per (host, exposure). All build the same image; only the
 Caddyfile and the IP differ.
 
 | Instance              | Host   | IP           | Serves                                             |
@@ -124,6 +124,7 @@ Caddyfile and the IP differ.
 | `proxy/caddy-tailnet` | apps   | `10.0.1.57`  | tailnet services, by container name                |
 | `proxy/caddy-public`  | apps   | `10.0.1.56`  | public services, by container name                 |
 | `proxy/caddy-tailnet` | infra  | `10.0.1.58`  | Proxmox, BirdNET — LAN endpoints, reached directly |
+| `proxy/caddy-tailnet` | trading | `10.0.1.59` | kalshi-trader's control plane                      |
 
 Each hostname's DNS record points at the IP that serves it. `validate-stacks` rejects a hostname that appears in two
 Caddyfiles, on one host or across both.

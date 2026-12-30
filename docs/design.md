@@ -107,7 +107,7 @@ Tailnet:  LAN / Tailscale client → Cloudflare DNS (A → 10.0.1.57 or .58)
                    → Tailscale subnet router (10.0.1.0/24) → caddy-tailnet → container
 ```
 
-Three Caddy instances, one per host and exposure. A hostname is public or
+Four Caddy instances, one per host and exposure. A hostname is public or
 tailnet-only by which Caddyfile it appears in, so exposure is structural rather
 than a label that can be forgotten; CI rejects a hostname served twice. Default
 to tailnet unless people off the tailnet need it.
@@ -152,7 +152,7 @@ worker on startup.
 
 Cloudflare is authoritative for `mpdavis.com`. Every record is managed in
 `tofu/cloudflare` as a hostname mapped to a named target (`public`,
-`compose_tailnet`, `infra_tailnet`), applied by hand. There is no wildcard
+`compose_tailnet`, `infra_tailnet`, `trading_tailnet`), applied by hand. There is no wildcard
 record: per-service records resolve only hostnames that exist.
 
 ### IP address plan

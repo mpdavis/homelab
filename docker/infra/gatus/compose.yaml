@@ -50,9 +50,9 @@ services:
       - qbit.mpdavis.com:10.0.1.57
       - silo.mpdavis.com:10.0.1.57
       - teamarr.mpdavis.com:10.0.1.57
-      - kalshi.mpdavis.com:10.0.1.57
       - birdnet.mpdavis.com:10.0.1.58
       - proxmox.mpdavis.com:10.0.1.58
+      - kalshi.mpdavis.com:10.0.1.59
     networks:
       - proxy
 

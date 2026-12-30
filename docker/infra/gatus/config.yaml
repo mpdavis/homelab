@@ -230,7 +230,7 @@ endpoints:
     group: dns
     url: "1.1.1.1"
     dns: {query-type: A, query-name: kalshi.mpdavis.com}
-    conditions: *compose-tailnet-dns
+    conditions: ["[DNS_RCODE] == NOERROR", "[BODY] == 10.0.1.59"]
   - name: dns-proxmox
     group: dns
     url: "1.1.1.1"

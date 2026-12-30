@@ -28,7 +28,7 @@ variable "records" {
     silo           = "compose_tailnet"
     paperless      = "compose_tailnet"
     ai             = "compose_tailnet"
-    kalshi         = "compose_tailnet"
+    kalshi         = "trading_tailnet"
     proxmox        = "infra_tailnet"
     birdnet        = "infra_tailnet"
   }
