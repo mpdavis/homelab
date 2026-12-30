@@ -13,6 +13,8 @@ groups:
           absent_over_time(up{job="node", host="apps"}[5m])
           or
           absent_over_time(up{job="node", host="infra"}[5m])
+          or
+          absent_over_time(up{job="node", host="trading"}[5m])
         for: 5m
         labels:
           severity: critical

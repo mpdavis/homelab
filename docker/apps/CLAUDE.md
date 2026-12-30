@@ -12,7 +12,6 @@ Services are grouped by what they do, not one stack each:
 | `downloads` | what acquires: qbittorrent (with gluetun, mousehole and pf-watchdog), holyarrs, prowlarr (its indexers), cross-seed, podfetch, listenarr |
 | `iptv` | dispatcharr, teamarr, ecm, game-thumbs |
 | `ai` | ollama, open-webui, and prompters (Modelfiles that turn an idea into a prompt for a given image model) |
-| `trading` | kalshi-trader: the Kalshi LIP recorder, live engine, combo RFQ watcher and control plane, and the Polymarket US recorder |
 | `authentik` | the identity provider every forward-auth site and OIDC app uses |
 | `docs`, `homepage` | one app each |
 | `proxy` | the host's Caddy instances, and CrowdSec watching the public one |
@@ -88,7 +87,7 @@ its stacks reference.
 - **Scheduled jobs** use the image's own scheduler if it has one, else doco-cd's:
   `cd.doco.job.*` labels on a service with `restart: "no"`, scheduled in doco-cd's
   `TZ` (America/Chicago). Set `cd.doco.job.timeout` so a failing run counts as one
-  (see `kalshi-digest` in `trading/`).
+  (see `kalshi-digest` in `docker/trading/trading/`).
 - **The GPU** is requested through CDI: a `deploy.resources.reservations.devices`
   entry with `driver: cdi` and `device_ids: [nvidia.com/gpu=all]`. Only the
   compose host has one.

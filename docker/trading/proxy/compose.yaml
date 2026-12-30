@@ -1,0 +1,34 @@
+name: proxy
+
+services:
+  caddy-tailnet:
+    image: ghcr.io/mpdavis/caddy-cloudflare:latest@sha256:00e6a5bf66dd7504cee49cfee727bd2fe6a4c1d6d92f57b01647fde44b51e29d
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 128m
+    ports:
+      - 10.0.1.59:80:80
+      - 10.0.1.59:443:443
+      - 10.0.1.59:443:443/udp
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:?resolved by doco-cd from external_secrets}
+    volumes:
+      - ./Caddyfile.tailnet:/etc/caddy/Caddyfile:ro
+      - caddy-tailnet-data:/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  # Holds issued certificates and the ACME account. Losing it only costs a
+  # re-issue, but repeated loss runs into Let's Encrypt rate limits.
+  caddy-tailnet-data:
+
+networks:
+  proxy:
+    external: true

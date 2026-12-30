@@ -1,0 +1,13 @@
+# Tailnet-only ingress for the control plane, on its own host so that Stop trading
+# doesn't depend on another one.
+{
+	email michael@mpdavis.com
+	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+}
+
+# No forward auth: tailnet-only, and Claude Code polls its JSON API
+# (/api/state) directly. The kill/resume POSTs keep the app's own guards
+# (JSON only, same origin, typed confirmation).
+kalshi.mpdavis.com {
+	reverse_proxy kalshi-ui:8080
+}

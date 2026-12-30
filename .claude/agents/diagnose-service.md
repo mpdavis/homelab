@@ -32,7 +32,8 @@ containers, and querying APIs is fine.
   (`docker/apps/<stack>/compose.yaml`, secrets from Bitwarden UUIDs in `.doco-cd.yml`). A failed
   deploy is retried on every poll. Stack rules: `docker/apps/CLAUDE.md`; runbook: `docs/compose.md`.
 - **Ingress**: Caddy. On the compose host, `caddy-public` binds 10.0.1.56 (the router forwards
-  443 there) and `caddy-tailnet` binds 10.0.1.57; the infra host's Caddy binds 10.0.1.58.
+  443 there) and `caddy-tailnet` binds 10.0.1.57; the infra host's Caddy binds 10.0.1.58
+  and the trading host's 10.0.1.59.
   A hostname is served by exactly one Caddyfile. Forward auth: `import authentik`
   (`docker/apps/proxy/authentik.caddy`) against `authentik-server:9000`; Authentik serves
   `iam.mpdavis.com`.

@@ -111,7 +111,7 @@ In `docker/infra/gatus/`:
 ## 6. DNS and the homepage
 
 - Add the hostname to `records` in `tofu/cloudflare/variables.tf` with its target
-  (`public`, `compose_tailnet`, `infra_tailnet`). The apply is manual and runs from the
+  (`public`, `compose_tailnet`, `infra_tailnet`, `trading_tailnet`). The apply is manual and runs from the
   primary checkout (`tofu -chdir=~/git/homelab/tofu/cloudflare apply`), after
   merge — see `tofu/CLAUDE.md`. Tell the user it is pending.
 - Add a tile to `docker/apps/homepage/config/services.yaml` unless it is machine-facing only.
