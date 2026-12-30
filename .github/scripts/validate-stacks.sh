@@ -10,9 +10,15 @@
 #   - every host runs the same monitoring agent config
 set -euo pipefail
 
-# One tree per host: docker/apps/ is the compose host, docker/infra/ the infra host.
-trees=(docker/apps docker/infra)
+# One tree per host: docker/apps/ is the compose host's, the others are named for theirs.
+trees=(docker/apps docker/infra docker/trading)
 doco="docker/doco-cd"
+# Hosts' deploy configs: together in docker/doco-cd/, or in the host's own tree.
+configs=("$doco"/.doco-cd.yaml "$doco"/.doco-cd.*.yaml)
+for tree in "${trees[@]}"; do
+  f="$tree/.doco-cd.${tree##*/}.yaml"
+  [ -f "$f" ] && configs+=("$f")
+done
 status=0
 # The Cloudflare module rejects anything not shaped like a real token (40
 # chars of [A-Za-z0-9_-]) at provision time, so "placeholder" fails validate.
@@ -55,7 +61,7 @@ render() {
 
 while read -r problem; do
   fail "$problem"
-done < <(for f in "$doco"/.doco-cd.yaml "$doco"/.doco-cd.*.yaml; do
+done < <(for f in "${configs[@]}"; do
   if [ -f "$f" ]; then check_secret_ids "$f"; fi
 done
 for tree in "${trees[@]}"; do
@@ -65,13 +71,22 @@ for tree in "${trees[@]}"; do
 done)
 
 for compose in "$doco"/compose*.yaml; do
-  render "$compose" "$doco"/.doco-cd.yaml "$doco"/.doco-cd.*.yaml
+  render "$compose" "${configs[@]}"
 done
 
 for tree in "${trees[@]}"; do
   # docker/apps/ is the default deploy config; every other tree needs a target.
   cfg="$doco/.doco-cd.yaml"
   [ "$tree" = docker/apps ] || cfg="$doco/.doco-cd.${tree##*/}.yaml"
+  own="$tree/.doco-cd.${tree##*/}.yaml"
+  if [ -f "$own" ]; then
+    cfg=$own
+    # Without these doco-cd's next self-update would look for its config elsewhere.
+    grep -q "^  DOCO_CONFIG_DIR: $tree\$" "$cfg" ||
+      fail "$cfg does not set DOCO_CONFIG_DIR to $tree"
+    grep -q "^  DOCO_TARGET: ${tree##*/}\$" "$cfg" ||
+      fail "$cfg does not set DOCO_TARGET to ${tree##*/}"
+  fi
   grep -q "^working_dir: $tree\$" "$cfg" 2>/dev/null ||
     fail "$cfg does not discover $tree/, so nothing would deploy it"
 done

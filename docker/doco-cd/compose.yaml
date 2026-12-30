@@ -13,15 +13,15 @@ services:
     restart: unless-stopped
     environment:
       TZ: America/Chicago
-      # Keeps the deploy configs in docker/doco-cd/ instead of the repo root.
-      DEPLOY_CONFIG_BASE_DIR: docker/doco-cd
+      # Where this host's deploy config is: here, or beside its stacks (docker/trading/).
+      DEPLOY_CONFIG_BASE_DIR: ${DOCO_CONFIG_DIR:-docker/doco-cd}
       SELF_UPDATE_ENABLED: "true"
       POLL_CONFIG: |
         - url: https://github.com/mpdavis/homelab.git
           reference: main
           interval: 60s
-          # Empty on the compose host (the default .doco-cd.yaml); the infra
-          # host sets it to select .doco-cd.infra.yaml.
+          # Empty on the compose host (the default .doco-cd.yaml); the others
+          # set it to select .doco-cd.<target>.yaml.
           target: ${DOCO_TARGET:-}
       SECRET_PROVIDER: bitwarden_sm
       SECRET_PROVIDER_ACCESS_TOKEN_FILE: /run/secrets/bws-access-token

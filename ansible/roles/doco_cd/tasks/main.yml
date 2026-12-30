@@ -72,6 +72,7 @@
         --file {{ doco_cd_dir }}/compose.yaml
         up --detach --wait
       environment:
+        DOCO_CONFIG_DIR: "{{ doco_cd_config_dir }}"
         DOCO_TARGET: "{{ doco_cd_target }}"
       register: doco_cd_up
       # compose reports what it did on stderr and is a no-op when nothing changed.
