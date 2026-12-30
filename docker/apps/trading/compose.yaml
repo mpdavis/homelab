@@ -159,8 +159,8 @@ services:
       retries: 3
       start_period: 2m
 
-  # OFF (scale: 0). Its feed needs more CPU than this host has to spare: with 4 worker processes it
-  # ran up to 27 s late. Before turning it on again, see that the host has the cores for it.
+  # On paper for a test with qBittorrent paused: with torrents running, this host has had no CPU
+  # to spare, and the feed ran up to 27 s late.
   # College football combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown on kalshi-ui's
   # Combo RFQs page. With --quotes=live it sends REAL QUOTES. They buy at most --max-daily-cost in
   # any 24 hours, and risk at most --max-event-liability on a game, the account's other positions
@@ -171,7 +171,6 @@ services:
   kalshi-rfq:
     extends:
       service: kalshi-recorder
-    scale: 0
     command:
       - rfq
       - watch
@@ -185,7 +184,8 @@ services:
       KALSHI_GUARD_RFQ_DAILY_COST: "20"
     # On the way out it deletes its open quotes, for up to 20 seconds.
     stop_grace_period: 30s
-    cpus: 1
+    # The RFQ feed is read by 4 worker processes beside the main one.
+    cpus: 3
     mem_limit: 1g
     healthcheck:
       test: ["CMD", "kalshi-trader", "health", "--db", "/data/rfq.sqlite"]
