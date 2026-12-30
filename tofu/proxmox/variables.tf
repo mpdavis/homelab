@@ -115,5 +115,16 @@ variable "vms" {
       disk_size = 16
       tags      = ["docker", "infra"]
     }
+    # kalshi-trader alone, away from the compose host's media and downloads. Its RFQ watcher
+    # probably needs about 3 cores beside the live engine. See docs/trading-host.md.
+    trading = {
+      vmid   = 207
+      node   = "pve1"
+      cores  = 6
+      memory = 6144
+      # Thin-provisioned from the pool the devbox shares: watch `lvs pve/data`.
+      disk_size = 40
+      tags      = ["docker", "trading"]
+    }
   }
 }

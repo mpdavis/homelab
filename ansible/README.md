@@ -25,7 +25,7 @@ a worktree, symlink the primary checkout's copy in first.
 | Group | Hosts | Purpose |
 | --- | --- | --- |
 | `pve` | pve1, pve2 | Proxmox VE hypervisors |
-| `docker` | apps, infra | Docker Compose hosts, deployed by doco-cd |
+| `docker` | apps, infra, trading | Docker Compose hosts, deployed by doco-cd |
 | `gpu` | apps | Holds the passthrough GPU |
 | `tailscale_router` | tailscale-router | Tailscale subnet router for the LAN |
 | `development` | devbox | Always-on development host |
@@ -68,7 +68,7 @@ ansible-playbook playbooks/maintain-pve.yml
 Both work through their hosts one at a time and stop at the first failure.
 Run them from the Mac, not devbox: devbox lives on pve1 and reboots during
 `maintain-guests.yml`. A node reboot takes its guests with it: pve2 carries the
-compose host, and pve1 carries infra, devbox and the subnet router. Gatus will
+compose host, and pve1 carries infra, trading, devbox and the subnet router. Gatus will
 alert while they're down. Both mark the window with a Grafana annotation,
 using a token fetched with `bws`; without `BWS_ACCESS_TOKEN` they skip it.
 

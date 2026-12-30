@@ -10,8 +10,8 @@
 #   - every host runs the same monitoring agent config
 set -euo pipefail
 
-# One tree per host: docker/apps/ is the compose host, docker/infra/ the infra host.
-trees=(docker/apps docker/infra)
+# One tree per host: docker/apps/ is the compose host's, the others are named for theirs.
+trees=(docker/apps docker/infra docker/trading)
 doco="docker/doco-cd"
 status=0
 # The Cloudflare module rejects anything not shaped like a real token (40

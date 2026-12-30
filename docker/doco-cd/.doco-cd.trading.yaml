@@ -1,0 +1,15 @@
+# The trading host's deploy config (poll target `trading`); .doco-cd.yaml is the
+# compose host's.
+name: doco-cd
+working_dir: docker/doco-cd
+compose_files: [compose.yaml]
+# Keeps this host polling its own target after doco-cd redeploys itself.
+environment:
+  DOCO_TARGET: trading
+
+---
+working_dir: docker/trading
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true

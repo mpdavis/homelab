@@ -1,8 +1,9 @@
 # Docker Compose hosts
 
-Everything runs as Docker Compose projects on two VMs: pve2's compose host,
-which holds the GPU and nearly every service, and pve1's infra host, for what
-has to keep working while the compose host is down.
+Everything runs as Docker Compose projects on three VMs: pve2's compose host,
+which holds the GPU and nearly every service; pve1's infra host, for what
+has to keep working while the compose host is down; and pve1's trading host, for
+kalshi-trader once it has moved ([trading-host.md](trading-host.md)).
 
 This page is the runbook: how a change reaches a host, how to bring one up, and
 what adding a service touches. The rules for writing a stack — exposure,
@@ -15,6 +16,7 @@ docker/
   doco-cd/
     .doco-cd.yaml         # what the compose host deploys: everything in docker/apps/
     .doco-cd.infra.yaml   # what the infra host deploys: everything in docker/infra/
+    .doco-cd.trading.yaml # what the trading host deploys: everything in docker/trading/
     compose.yaml          # the doco-cd instance itself, which deploys it too
   apps/                   # the compose host's projects
     <stack>/              # one compose project per stack, auto-discovered
@@ -23,18 +25,20 @@ docker/
       ...                 # config files the stack bind-mounts
   infra/                  # the infra host's projects, same shape
     <stack>/
+  trading/                # the trading host's projects, same shape
+    <stack>/
 ```
 
 | Host     | Where                       | Runs                                             |
 | -------- | --------------------------- | ------------------------------------------------ |
 | `apps`   | VM 205 on pve2, `10.0.1.55` | every service, its two Caddies, the GPU          |
 | `infra`  | VM 206 on pve1, `10.0.1.58` | Gatus, ntfy, Caddy for LAN hosts (Proxmox, BirdNET) |
+| `trading` | VM 207 on pve1, `10.0.1.59` | its monitoring agent; kalshi-trader once moved |
 
 Each host runs one doco-cd, told which tree to deploy by its poll target: the
-compose host uses the default config, the infra host sets `DOCO_TARGET=infra`
+compose host uses the default config, the others set `DOCO_TARGET` to their name
 (`doco_cd_target` in the inventory for the first start, `environment` in
-`.doco-cd.infra.yaml` after that). A third host would add a tree and a
-`.doco-cd.<target>.yaml`.
+`.doco-cd.<target>.yaml` after that).
 
 ## How a change deploys
 
