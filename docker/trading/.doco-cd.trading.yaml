@@ -1,0 +1,17 @@
+# The trading host's deploy config: doco-cd there reads it from DOCO_CONFIG_DIR, for
+# poll target `trading`. Paths are relative to the repo root.
+name: doco-cd
+working_dir: docker/doco-cd
+compose_files: [compose.yaml]
+# Keeps this host reading this file after doco-cd redeploys itself. With either one missing it
+# finds no config; with both missing it would deploy the compose host's stacks.
+environment:
+  DOCO_CONFIG_DIR: docker/trading
+  DOCO_TARGET: trading
+
+---
+working_dir: docker/trading
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true

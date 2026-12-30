@@ -10,3 +10,6 @@ doco_cd_compose_src: "{{ role_path }}/../../../docker/doco-cd/compose.yaml"
 # Empty means the default deploy config (.doco-cd.yaml); a value selects
 # .doco-cd.<target>.yaml, which is how a second host gets its own stacks.
 doco_cd_target: ""
+
+# The directory in the repo that holds the deploy config.
+doco_cd_config_dir: docker/doco-cd

@@ -16,7 +16,6 @@ docker/
   doco-cd/
     .doco-cd.yaml         # what the compose host deploys: everything in docker/apps/
     .doco-cd.infra.yaml   # what the infra host deploys: everything in docker/infra/
-    .doco-cd.trading.yaml # what the trading host deploys: everything in docker/trading/
     compose.yaml          # the doco-cd instance itself, which deploys it too
   apps/                   # the compose host's projects
     <stack>/              # one compose project per stack, auto-discovered
@@ -26,6 +25,7 @@ docker/
   infra/                  # the infra host's projects, same shape
     <stack>/
   trading/                # the trading host's projects, same shape
+    .doco-cd.trading.yaml # what the trading host deploys: everything in docker/trading/
     <stack>/
 ```
 
@@ -38,7 +38,8 @@ docker/
 Each host runs one doco-cd, told which tree to deploy by its poll target: the
 compose host uses the default config, the others set `DOCO_TARGET` to their name
 (`doco_cd_target` in the inventory for the first start, `environment` in
-`.doco-cd.<target>.yaml` after that).
+`.doco-cd.<target>.yaml` after that). That file is in `docker/doco-cd/`, or beside the
+host's stacks if `DOCO_CONFIG_DIR` (`doco_cd_config_dir`) says so, as on the trading host.
 
 ## How a change deploys
 
