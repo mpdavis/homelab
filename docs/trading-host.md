@@ -1,6 +1,6 @@
 # Trading host
 
-`trading` (VM 207 on pve1, `10.0.1.59`, 6 cores / 6 GB / 40 GB) is for kalshi-trader alone. On
+`trading` (VM 207 on pve1, `10.0.1.59`, 6 cores / 6 GB / 60 GB) is for kalshi-trader alone. On
 the compose host the stack shares 4 cores with media and downloads, which were often all busy on
 2026-12-30: the RFQ watcher ran up to 69 s late, and kalshi-ui, which has the Stop trading
 button, failed its health checks.
@@ -15,7 +15,7 @@ new location before its data is copied would start the live engine on an empty v
 Trading is not touched. From the primary checkout:
 
 1. Check that pve1 has room: `lvs pve/data` (a 141 GB pool, shared with the devbox) and
-   `free -g`. On `apps`, see how big the data is, and raise `disk_size` first if 40 GB is tight:
+   `free -g`. On `apps`, see how big the data is, and raise `disk_size` first if 60 GB is tight:
 
    ```bash
    docker run --rm -v trading_kalshi:/d:ro busybox du -sh /d

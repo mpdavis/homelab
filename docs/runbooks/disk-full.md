@@ -50,4 +50,10 @@ playbooks/docker-host.yml --limit <host>`. Running the service once by hand
 
 Grow the disk: raise `disk_size` for the VM in `tofu/proxmox/variables.tf`
 and `tofu -chdir=tofu/proxmox apply` from the primary checkout. Ubuntu's
-cloud image grows the root partition and filesystem on the next boot.
+cloud image grows the root partition and filesystem on the next boot. To
+grow them without a reboot, which would stop trading on `trading`, run on the
+host:
+
+```sh
+growpart /dev/vda 1 && resize2fs /dev/vda1
+```
