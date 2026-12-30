@@ -2,7 +2,8 @@ name: trading
 
 # The kalshi-* services run ghcr.io/mpdavis/kalshi-trader (source in
 # mpdavis/kalshi-trader) against the Kalshi production API. kalshi-live places
-# real orders (tagged `lip-`; it never touches orders placed by hand). The
+# real orders (tagged `lip-`; it never touches orders placed by hand), and
+# kalshi-rfq real quotes on combos. The
 # recorder only reads market data, and the control plane writes only its kill
 # switch and settings overrides. The shadow engine (`kalshi-trader run` without
 # --live) is paused; it last ran here as kalshi-shadow, see #1061 to bring it back.
@@ -158,9 +159,12 @@ services:
       retries: 3
       start_period: 2m
 
-  # Watches combo RFQs on college football and records what we would have quoted, for kalshi-ui's
-  # Combo RFQs page (kalshi-trader docs/rfq). It has no code to send a quote; the Kalshi key is for
-  # the RFQ feed. With no games listed, or Kalshi down, it stays up and looks again.
+  # REAL QUOTES on college football combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown
+  # on kalshi-ui's Combo RFQs page. They buy at most --max-daily-cost in any 24 hours, and risk at
+  # most --max-event-liability on a game, the account's other positions on it included. Stop
+  # trading in kalshi-ui stops it too, as does any halt of kalshi-live; /data/rfq.sqlite.halted
+  # stops it alone. --quotes=paper goes back to only recording. With no games listed, or Kalshi
+  # down, it stays up and looks again.
   # Extends the recorder for its image, key and volume, so a version bump always covers both.
   kalshi-rfq:
     extends:
@@ -168,8 +172,16 @@ services:
     command:
       - rfq
       - watch
+      - --quotes=live
       - --margin=0.02
+      - --max-event-liability=20
+      - --max-daily-cost=5
       - --db=/data/rfq.sqlite
+    environment:
+      # The most --max-daily-cost may be: past it, the service refuses to start.
+      KALSHI_GUARD_RFQ_DAILY_COST: "20"
+    # On the way out it deletes its open quotes, for up to 20 seconds.
+    stop_grace_period: 30s
     cpus: 1
     mem_limit: 512m
     healthcheck:
