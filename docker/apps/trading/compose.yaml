@@ -159,8 +159,9 @@ services:
       retries: 3
       start_period: 2m
 
-  # OFF (scale: 0). It leaves this host no spare CPU, even with qBittorrent paused: it ran up to 69 s
-  # late and kalshi-ui failed its health checks. Before turning it on again, give it more cores.
+  # OFF (scale: 0). It leaves this host almost no spare CPU, even when network traffic is low: it ran
+  # up to 69 s late and kalshi-ui failed its health checks. Before turning it on again, give it
+  # more cores.
   # College football combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown on kalshi-ui's
   # Combo RFQs page. With --quotes=live it sends REAL QUOTES. They buy at most --max-daily-cost in
   # any 24 hours, and risk at most --max-event-liability on a game, the account's other positions
