@@ -122,8 +122,9 @@ variable "vms" {
       node   = "pve1"
       cores  = 6
       memory = 6144
-      # Thin-provisioned from the pool the devbox shares: watch `lvs pve/data`.
-      disk_size = 40
+      # pve1's guests share a 141G thin pool. With this at 60 their disks add up to 124G, so
+      # they can't fill it; adding more than 17G to any of them could. Watch `lvs pve/data`.
+      disk_size = 60
       tags      = ["docker", "trading"]
     }
   }
