@@ -159,11 +159,11 @@ services:
       retries: 3
       start_period: 2m
 
-  # REAL QUOTES on college football combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown
-  # on kalshi-ui's Combo RFQs page. They buy at most --max-daily-cost in any 24 hours, and risk at
+  # College football combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown on kalshi-ui's
+  # Combo RFQs page. On paper until its feed keeps up; with --quotes=live it sends REAL QUOTES. They buy at most --max-daily-cost in any 24 hours, and risk at
   # most --max-event-liability on a game, the account's other positions on it included. Stop
   # trading in kalshi-ui stops it too, as does any halt of kalshi-live; /data/rfq.sqlite.halted
-  # stops it alone. --quotes=paper goes back to only recording. With no games listed, or Kalshi
+  # stops it alone. --quotes=paper only records. With no games listed, or Kalshi
   # down, it stays up and looks again.
   # Extends the recorder for its image, key and volume, so a version bump always covers both.
   kalshi-rfq:
@@ -172,7 +172,7 @@ services:
     command:
       - rfq
       - watch
-      - --quotes=live
+      - --quotes=paper
       - --margin=0.02
       - --max-event-liability=20
       - --max-daily-cost=5
@@ -182,8 +182,9 @@ services:
       KALSHI_GUARD_RFQ_DAILY_COST: "20"
     # On the way out it deletes its open quotes, for up to 20 seconds.
     stop_grace_period: 30s
-    cpus: 1
-    mem_limit: 512m
+    # The RFQ feed is read by 4 worker processes beside the main one.
+    cpus: 3
+    mem_limit: 1g
     healthcheck:
       test: ["CMD", "kalshi-trader", "health", "--db", "/data/rfq.sqlite"]
       start_period: 2m
