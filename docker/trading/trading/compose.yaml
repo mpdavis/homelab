@@ -173,7 +173,7 @@ services:
       - rfq
       - watch
       - --quotes=live
-      - --margin=0.02
+      - --margin=0.001
       - --max-event-liability=20
       - --max-daily-cost=20
       - --db=/data/rfq.sqlite
