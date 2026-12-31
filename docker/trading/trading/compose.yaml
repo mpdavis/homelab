@@ -159,9 +159,6 @@ services:
       retries: 3
       start_period: 2m
 
-  # A 30-minute TRIAL on paper: it stops itself (--duration) and must not restart, but any later
-  # deploy that recreates it starts it again, so set scale: 0 once it's judged. On the compose host
-  # it ran up to 69 s late and kalshi-ui failed its health checks: docs/trading-host.md.
   # College football combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown on kalshi-ui's
   # Combo RFQs page. With --quotes=live it sends REAL QUOTES. They buy at most --max-daily-cost in
   # any 24 hours, and risk at most --max-event-liability on a game, the account's other positions
@@ -172,12 +169,10 @@ services:
   kalshi-rfq:
     extends:
       service: kalshi-recorder
-    restart: "no"
     command:
       - rfq
       - watch
       - --quotes=paper
-      - --duration=1800
       - --margin=0.02
       - --max-event-liability=20
       - --max-daily-cost=5
@@ -187,6 +182,7 @@ services:
       KALSHI_GUARD_RFQ_DAILY_COST: "20"
     # On the way out it deletes its open quotes, for up to 20 seconds.
     stop_grace_period: 30s
+    # On a busy evening it used up to 1.7 cores and 270 MB (docs/trading-host.md).
     cpus: 3
     mem_limit: 2g
     healthcheck:
