@@ -172,10 +172,10 @@ services:
     command:
       - rfq
       - watch
-      - --quotes=paper
+      - --quotes=live
       - --margin=0.02
       - --max-event-liability=20
-      - --max-daily-cost=5
+      - --max-daily-cost=20
       - --db=/data/rfq.sqlite
     environment:
       # The most --max-daily-cost may be: past it, the service refuses to start.

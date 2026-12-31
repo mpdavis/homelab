@@ -91,8 +91,11 @@ Keep the old volume for a week or two, then delete it by hand.
 
 ## 4. The RFQ watcher
 
-It runs all the time, on paper: `--quotes=paper` records what it would quote and sends nothing. On
-2026-12-31 (UTC) a 30-minute evening run on kalshi-trader 1.0.282 had no drops and a `worst_lag` of
+It runs all the time and sends **real quotes** (`--quotes=live`), which buy at most $20 in any 24
+hours. Combos trade on Kalshi's exchange shard 1: with no cash there, Kalshi refuses every quote.
+To go back to recording only, set `--quotes=paper`.
+
+On 2026-12-31 (UTC) a 30-minute evening run on paper, on kalshi-trader 1.0.282, had no drops and a `worst_lag` of
 0.05 s, on up to 1.7 cores and 270 MB. The whole host's disk use grew about 45 MB an hour.
 
 Its memory rose steadily through that run, by about 0.5 MB a minute. If that never levels off it
