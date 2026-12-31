@@ -89,10 +89,14 @@ Keep the old volume for a week or two, then delete it by hand.
 
 **The two hosts must never both run the stack.** Two live engines would trade the same account.
 
-## 4. Try the RFQ watcher again
+## 4. The RFQ watcher
 
-Only once the live engine has run cleanly here for a day. Remove `scale: 0`, set `cpus: 3` and keep
-`--quotes=paper`. It passes with 0–2 drops in 20 busy minutes and a `worst_lag` under 1 s. It has
-come within 1% of its 1 GB memory limit, so raise that too.
+It runs all the time, on paper: `--quotes=paper` records what it would quote and sends nothing. On
+2026-12-31 (UTC) a 30-minute evening run on kalshi-trader 1.0.282 had no drops and a `worst_lag` of
+0.05 s, on up to 1.7 cores and 270 MB. The whole host's disk use grew about 45 MB an hour.
 
-If it still falls behind with idle cores, the cause is in kalshi-trader, not the host.
+Its memory rose steadily through that run, by about 0.5 MB a minute. If that never levels off it
+reaches the 2 GB limit in 2 to 3 days, and Docker restarts it.
+
+To turn it off, set `scale: 0`. If it falls behind with idle cores, the cause is in kalshi-trader,
+not the host.
