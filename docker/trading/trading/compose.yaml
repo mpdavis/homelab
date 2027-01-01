@@ -174,12 +174,12 @@ services:
       - watch
       - --quotes=live
       - --margin=0.001
-      - --max-event-liability=20
-      - --max-daily-cost=20
+      - --max-event-liability=50
+      - --max-daily-cost=200
       - --db=/data/rfq.sqlite
     environment:
       # The most --max-daily-cost may be: past it, the service refuses to start.
-      KALSHI_GUARD_RFQ_DAILY_COST: "20"
+      KALSHI_GUARD_RFQ_DAILY_COST: "200"
     # On the way out it deletes its open quotes, for up to 20 seconds.
     stop_grace_period: 30s
     # On a busy evening it used up to 1.7 cores and 270 MB (docs/trading-host.md).
