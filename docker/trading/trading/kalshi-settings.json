@@ -70,10 +70,10 @@
         "version": 11
       },
       "max_completion_boost": {
-        "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "4",
-        "version": 11
+        "actor": "no-token",
+        "reason": "kalshi-trader#161: the completion boost protected accrual forfeited under $1. Rewards that started in 2027 pay from 1 cent a day, so it protects at most a cent. It lifted 5 of 2,727 plan rows over the edge line in the 9 plans since v31. 4 -> 1 turns it off; it only tightens.",
+        "value": "1",
+        "version": 32
       },
       "max_daily_fill_cost": {
         "actor": "operator",
@@ -154,10 +154,10 @@
         "version": 11
       },
       "min_payout": {
-        "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "1",
-        "version": 11
+        "actor": "no-token",
+        "reason": "Owner, 12-31: LIP rewards starting on or after 2027-01-01 pay from $0.01 per reward day, not $1 per program (Kalshi help article 13823851). The last programs under the $1 rule ended 23:00 CT 12-31.",
+        "value": "0.01",
+        "version": 31
       },
       "min_sweep": {
         "actor": "operator",
@@ -200,6 +200,12 @@
         "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
         "value": 60.0,
         "version": 11
+      },
+      "rich_max_collateral": {
+        "actor": "no-token",
+        "reason": "Owner, 01-01: cap the 96-98c bids at $500 (was $1,000). kalshi-trader#163: the first $500 earns most of the reward; the second $500 about covers its fill losses. Worst case falls from about $970 to $490.",
+        "value": "500",
+        "version": 33
       },
       "rich_max_fill": {
         "actor": "no-token",
@@ -409,5 +415,5 @@
       }
     }
   },
-  "version": 30
+  "version": 33
 }
