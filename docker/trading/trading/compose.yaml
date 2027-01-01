@@ -174,7 +174,7 @@ services:
       - watch
       - --quotes=live
       - --margin=0.001
-      - --max-event-liability=20
+      - --max-event-liability=50
       - --max-daily-cost=200
       - --db=/data/rfq.sqlite
     environment:
