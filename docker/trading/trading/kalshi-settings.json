@@ -154,10 +154,10 @@
         "version": 11
       },
       "min_payout": {
-        "actor": "operator",
-        "reason": "Explicit settings (model C, step 1, owner chose model C on item 49): every value in force written once; no value changes",
-        "value": "1",
-        "version": 11
+        "actor": "no-token",
+        "reason": "Owner, 12-31: LIP rewards starting on or after 2027-01-01 pay from $0.01 per reward day, not $1 per program (Kalshi help article 13823851). The last programs under the $1 rule ended 23:00 CT 12-31.",
+        "value": "0.01",
+        "version": 31
       },
       "min_sweep": {
         "actor": "operator",
@@ -409,5 +409,5 @@
       }
     }
   },
-  "version": 30
+  "version": 31
 }
