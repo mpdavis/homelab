@@ -159,12 +159,12 @@ services:
       retries: 3
       start_period: 2m
 
-  # College football combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown on kalshi-ui's
-  # Combo RFQs page. With --quotes=live it sends REAL QUOTES. They buy at most --max-daily-cost in
-  # any 24 hours, and risk at most --max-event-liability on a game, the account's other positions
-  # on it included. Stop trading in kalshi-ui stops it too, as does any halt of kalshi-live;
-  # /data/rfq.sqlite.halted stops it alone. --quotes=paper only records. With no games listed, or
-  # Kalshi down, it stays up and looks again.
+  # College football and NFL combo RFQs (kalshi-trader docs/rfq, "Quoting for real"), shown on
+  # kalshi-ui's Combo RFQs page. With --quotes=live it sends REAL QUOTES. They buy at most
+  # --max-daily-cost in any 24 hours, and risk at most --max-event-liability on a game, the
+  # account's other positions on it included. Stop trading in kalshi-ui stops it too, as does any
+  # halt of kalshi-live; /data/rfq.sqlite.halted stops it alone. --quotes=paper only records. With
+  # no games listed, or Kalshi down, it stays up and looks again.
   # Extends the recorder for its image, key and volume, so a version bump always covers both.
   kalshi-rfq:
     extends:
@@ -172,6 +172,9 @@ services:
     command:
       - rfq
       - watch
+      # Only series with one event per game: a season-long one would be priced as if independent
+      # of the games that decide it.
+      - --series=KXNCAAFGAME,KXNCAAFSPREAD,KXNCAAFTOTAL,KXNFLGAME,KXNFLSPREAD,KXNFLTOTAL
       - --quotes=live
       - --margin=0.001
       - --max-event-liability=50
